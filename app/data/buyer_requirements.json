@@ -1,0 +1,47 @@
+[
+  {
+    "id": "req_7b1256",
+    "buyer_id": "buyer_test_01",
+    "buyer_name": "Test Buyer Corp",
+    "product_query": "Handmade bamboo basket",
+    "category": "Basket",
+    "quantity_required": 500,
+    "max_unit_budget": 1500.0,
+    "preferred_location": "Andhra Pradesh",
+    "required_timeline_days": 30,
+    "material_preference": null,
+    "craft_type": null,
+    "additional_notes": null,
+    "created_at": "2026-08-31T04:16:59.254626+00:00"
+  },
+  {
+    "id": "req_001",
+    "buyer_id": "buyer_001",
+    "buyer_name": "FabIndia Sourcing Hub",
+    "product_query": "Need 500 handmade bamboo baskets under ₹1,500/unit",
+    "category": "Basket",
+    "quantity_required": 500,
+    "max_unit_budget": 1500.0,
+    "preferred_location": "Andhra Pradesh",
+    "required_timeline_days": 30,
+    "material_preference": "Bamboo",
+    "craft_type": "Bamboo Weaving",
+    "additional_notes": "For festive corporate gifting hampers. Must be sturdy with smooth handles.",
+    "created_at": "2026-08-30T17:11:02.112476+00:00"
+  },
+  {
+    "id": "req_002",
+    "buyer_id": "buyer_002",
+    "buyer_name": "Heritage Craft Boutique Mumbai",
+    "product_query": "Pure silk handloom Banarasi sarees with traditional zari work",
+    "category": "Saree",
+    "quantity_required": 30,
+    "max_unit_budget": 9000.0,
+    "preferred_location": "Uttar Pradesh",
+    "required_timeline_days": 45,
+    "material_preference": "Pure Silk",
+    "craft_type": "Banarasi Silk Weaving",
+    "additional_notes": "Wedding collection assortment in pastel and royal shades.",
+    "created_at": "2026-08-30T17:11:02.112476+00:00"
+  }
+]

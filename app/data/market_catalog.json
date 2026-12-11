@@ -1,0 +1,202 @@
+[
+  {
+    "id": "mkt_001",
+    "title": "Handwoven Banarasi Silk Saree with Zari Work",
+    "category": "Saree",
+    "material": "Silk",
+    "price": 8500,
+    "description": "Authentic handloom Banarasi silk saree featuring traditional floral motifs and intricate golden zari borders. Handcrafted by weavers in Varanasi.",
+    "platform": "Etsy",
+    "craftsmanship_level": "High"
+  },
+  {
+    "id": "mkt_002",
+    "title": "Pure Kanjeevaram Silk Wedding Saree",
+    "category": "Saree",
+    "material": "Silk",
+    "price": 12500,
+    "description": "Premium hand-knitted Kanjeevaram pure silk saree with traditional contrast temple border and gold thread weaving. Ideal for weddings and festivals.",
+    "platform": "Amazon",
+    "craftsmanship_level": "High"
+  },
+  {
+    "id": "mkt_003",
+    "title": "Chanderi Handloom Cotton-Silk Saree",
+    "category": "Saree",
+    "material": "Cotton-Silk Blend",
+    "price": 3200,
+    "description": "Lightweight handloom Chanderi saree with sheer texture and delicate buttis. Traditional weave from Madhya Pradesh.",
+    "platform": "Flipkart",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_004",
+    "title": "Jaipur Hand-painted Blue Pottery Vase (8 inch)",
+    "category": "Pottery",
+    "material": "Clay",
+    "price": 1200,
+    "description": "Traditional Jaipur blue pottery decorative flower vase, hand-painted with classic cobalt blue and turquoise floral patterns.",
+    "platform": "ONDC",
+    "craftsmanship_level": "High"
+  },
+  {
+    "id": "mkt_005",
+    "title": "Terracotta Handcrafted Clay Water Pot",
+    "category": "Pottery",
+    "material": "Clay",
+    "price": 450,
+    "description": "Natural earthenware red clay water pot, handcrafted on the potter's wheel. Keeps water naturally cool.",
+    "platform": "ONDC",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_006",
+    "title": "Saharanpur Hand-Carved Sheesham Wood Jewelry Box",
+    "category": "Woodwork",
+    "material": "Teak Wood",
+    "price": 950,
+    "description": "Intricately carved wooden box made of durable Sheesham wood with brass inlay work and velvet lining. Ideal for jewelry storage.",
+    "platform": "Amazon",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_007",
+    "title": "Kondapalli Traditional Wooden Dancing Doll",
+    "category": "Woodwork",
+    "material": "Soft Wood",
+    "price": 650,
+    "description": "Traditional hand-carved and hand-painted Kondapalli dancing doll. Painted with natural vegetable dyes by artisans of Andhra Pradesh.",
+    "platform": "Government e-Marketplace",
+    "craftsmanship_level": "High"
+  },
+  {
+    "id": "mkt_008",
+    "title": "Moradabad Brass Engraved Flower Vase",
+    "category": "Brassware",
+    "material": "Brass",
+    "price": 2400,
+    "description": "Heavy brass vase featuring exquisite hand-engraving and etching work by skilled metal craftsmen in Moradabad. Glossy gold finish.",
+    "platform": "Etsy",
+    "craftsmanship_level": "High"
+  },
+  {
+    "id": "mkt_009",
+    "title": "Brass Ganesha Diya Idol for Home Decor",
+    "category": "Brassware",
+    "material": "Brass",
+    "price": 1500,
+    "description": "Traditional handcrafted brass Lord Ganesha idol with integrated oil lamp (diya) for temple or living room decoration.",
+    "platform": "Amazon",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_010",
+    "title": "Kashmir Handwoven Pure Pashmina Shawl",
+    "category": "Shawl",
+    "material": "Pashmina Wool",
+    "price": 18000,
+    "description": "Luxurious, lightweight, and ultra-warm authentic hand-spun Pashmina shawl. Exquisite embroidery around the borders done by hand.",
+    "platform": "Etsy",
+    "craftsmanship_level": "High"
+  },
+  {
+    "id": "mkt_011",
+    "title": "Handmade Jute Floor Rug/Mat (3x5 feet)",
+    "category": "Rug",
+    "material": "Jute",
+    "price": 1100,
+    "description": "Eco-friendly, braided natural jute carpet. Handwoven by rural artisans, offering a rustic look for modern living spaces.",
+    "platform": "Flipkart",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_012",
+    "title": "Sambalpuri Handloom Cotton Ikat Saree",
+    "category": "Saree",
+    "material": "Cotton",
+    "price": 4500,
+    "description": "Traditional Sambalpuri cotton saree woven using double ikat tie-and-dye techniques. Very comfortable and durable.",
+    "platform": "Government e-Marketplace",
+    "craftsmanship_level": "High"
+  },
+  {
+    "id": "mkt_013",
+    "title": "Bengal Tant Handloom Cotton Saree",
+    "category": "Saree",
+    "material": "Cotton",
+    "price": 1800,
+    "description": "Classic Bengal Tant cotton saree with simple borders. Light and breezy, perfect for daily wear in hot climates.",
+    "platform": "Flipkart",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_014",
+    "title": "Handmade Clay Terracotta Tea Cups (Set of 6)",
+    "category": "Pottery",
+    "material": "Clay",
+    "price": 350,
+    "description": "Clay kulhads or terracotta tea cups, unglazed and organic. Handcrafted on traditional pottery wheels.",
+    "platform": "ONDC",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_015",
+    "title": "Sandalwood Hand-Carved Elephants Figurine",
+    "category": "Woodwork",
+    "material": "Sandalwood",
+    "price": 5500,
+    "description": "Miniature elephant figurine carved out of pure fragrant sandalwood. Highly detailed craftsmanship featuring nested inner elephant.",
+    "platform": "Etsy",
+    "craftsmanship_level": "High"
+  },
+  {
+    "id": "mkt_016",
+    "title": "Saharanpur Wooden Serving Tray Set",
+    "category": "Woodwork",
+    "material": "Teak Wood",
+    "price": 800,
+    "description": "Set of 3 nesting wooden trays with hand-carved handles. Treated with natural oils for food-safe presentation.",
+    "platform": "Amazon",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_017",
+    "title": "Hand-hammered Brass Dinner Set (5 pieces)",
+    "category": "Brassware",
+    "material": "Brass",
+    "price": 3800,
+    "description": "Traditional Kansa/Brass dinner set containing thali, bowls, glass, and spoon. Hand-beaten by skilled metal smiths.",
+    "platform": "Government e-Marketplace",
+    "craftsmanship_level": "High"
+  },
+  {
+    "id": "mkt_018",
+    "title": "Handwoven Phulkari Dupatta with Georgette base",
+    "category": "Dupatta",
+    "material": "Georgette",
+    "price": 1600,
+    "description": "Traditional Punjabi Phulkari dupatta heavily embroidered with multi-colored silk threads in geometric and floral patterns.",
+    "platform": "Amazon",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_019",
+    "title": "Blue Pottery Ceramic Tile Coasters (Set of 4)",
+    "category": "Pottery",
+    "material": "Clay",
+    "price": 600,
+    "description": "Jaipur blue pottery glazed ceramic coasters with cork backing to prevent slips. Handmade and kiln-fired.",
+    "platform": "Etsy",
+    "craftsmanship_level": "Medium"
+  },
+  {
+    "id": "mkt_020",
+    "title": "Dhokra Art Brass Tribal Figurine",
+    "category": "Brassware",
+    "material": "Brass",
+    "price": 2800,
+    "description": "Antique brass finish Dhokra art figurine representing tribal folk musicians. Handcrafted using lost-wax casting technique.",
+    "platform": "Government e-Marketplace",
+    "craftsmanship_level": "High"
+  }
+]

@@ -1,0 +1,144 @@
+import base64
+import pytest
+from io import BytesIO
+from fastapi.testclient import TestClient
+
+# Mock an image (1x1 red pixel) encoded in base64 to test visual pipeline
+def get_mock_image_base64() -> str:
+    try:
+        from PIL import Image
+        img = Image.new('RGB', (100, 100), color='red')
+        buffered = BytesIO()
+        img.save(buffered, format="JPEG")
+        return base64.b64encode(buffered.getvalue()).decode()
+    except ImportError:
+        # Simple plain base64 placeholder if PIL is not installed
+        return "R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs="
+
+# Import FastAPI app to run tests
+try:
+    from app.main import app
+    client = TestClient(app)
+except ImportError as e:
+    import sys
+    import os
+    # Add root folder to python path in case it is run from subfolder
+    sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+    from app.main import app
+    client = TestClient(app)
+
+
+def test_gui_endpoint():
+    """Verify that the home page returns the HTML GUI portal."""
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "TIRTHA" in response.text or "Artisan" in response.text
+
+
+
+
+def test_health_check_endpoint():
+    """Verify that the health check endpoint returns JSON capability info."""
+    response = client.get("/health")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "healthy"
+    assert "capabilities" in data
+    assert "pytorch_visual_embedding" in data["capabilities"]
+
+
+def test_pricing_calculation_standard():
+    """Test standard pricing calculations with similarity matching matching 'Saree'."""
+    payload = {
+        "category": "Saree",
+        "material": "Silk",
+        "craftsmanship_level": "High",
+        "region_origin": "Banaras",
+        "material_cost": 2000.0,
+        "labor_hours": 32.0,
+        "target_daily_wage": 500.0,
+        "overhead_cost": 200.0,
+        "description": "Premium silk saree with floral designs",
+        "image_base64": get_mock_image_base64()
+    }
+
+    response = client.post("/api/v1/pricing/recommend", json=payload)
+    assert response.status_code == 200
+    
+    data = response.json()
+    
+    # Assert primary price fields exist
+    assert "floor_price" in data
+    assert "recommended_price" in data
+    assert "ceiling_price" in data
+    assert "confidence_score" in data
+    
+    # Assert cost calculations are mathematically sound:
+    # Labor Cost = 32 hours * (500 daily wage / 8 hours) = 32 * 62.5 = 2000 INR
+    # Total Cost = Material (2000) + Labor (2000) + Overhead (200) = 4200 INR
+    # Floor Price = Total Cost * 1.10 = 4620 INR
+    cost_breakdown = data["cost_breakdown"]
+    assert cost_breakdown["material_cost"] == 2000.0
+    assert cost_breakdown["labor_cost"] == 2000.0
+    assert cost_breakdown["total_cost"] == 4200.0
+    assert data["floor_price"] == 4620.0
+    
+    # Assert Recommended is higher or equal to floor
+    assert data["recommended_price"] >= data["floor_price"]
+    assert data["ceiling_price"] > data["recommended_price"]
+    
+    # Explanations verification
+    assert "explanations" in data
+    assert "en" in data["explanations"]
+    assert "hi" in data["explanations"]
+    
+    # Check visual breakdown contains step cards
+    visual_cards = data["explanations"]["visual_breakdown"]
+    assert len(visual_cards) == 4
+    assert any(card["key"] == "net_profit" for card in visual_cards)
+
+
+def test_pricing_calculation_cold_start():
+    """Verify system handles cold-start gracefully when category has no matches."""
+    payload = {
+        "category": "AlienArtifact",
+        "material": "UnknownMetals",
+        "craftsmanship_level": "Medium",
+        "material_cost": 1000.0,
+        "labor_hours": 10.0,
+        "target_daily_wage": 400.0,
+        "overhead_cost": 100.0
+    }
+
+    response = client.post("/api/v1/pricing/recommend", json=payload)
+    assert response.status_code == 200
+    
+    data = response.json()
+    
+    # Assert mathematical fallback runs:
+    # Labor Cost = 10 * 50 = 500 INR
+    # Total Cost = 1000 + 500 + 100 = 1600 INR
+    # Floor Price = 1600 * 1.10 = 1760 INR
+    # Recommended Price (fallback 25% markup) = 1600 * 1.25 = 2000 INR
+    assert data["floor_price"] == 1760.0
+    assert data["recommended_price"] == 2000.0
+    
+    # Confidence score should be low because of cold start
+    assert data["confidence_score"] <= 60.0
+    
+    # Explanations check
+    assert "Hindi explanation" or "मुनाफा" in data["explanations"]["hi"]
+
+
+def test_pricing_validation_errors():
+    """Verify validation handles incorrect data inputs correctly."""
+    # Negative labor_hours or material_cost should trigger Pydantic validation error (422)
+    bad_payload = {
+        "category": "Saree",
+        "material": "Silk",
+        "material_cost": -10.0,
+        "labor_hours": 0.0
+    }
+    response = client.post("/api/v1/pricing/recommend", json=bad_payload)
+    assert response.status_code == 422

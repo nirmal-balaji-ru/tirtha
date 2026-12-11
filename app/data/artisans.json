@@ -1,0 +1,372 @@
+[
+  {
+    "id": "art_001",
+    "name": "Rameshwaram Naidu",
+    "craft": "Bamboo Weaving & Basketry",
+    "experience_years": 28,
+    "location": "Kondapalli, Krishna District",
+    "state": "Andhra Pradesh",
+    "story": "Third-generation master artisan carrying forward 80-year-old family legacy in eco-friendly bamboo basketry and organic storage crafts.",
+    "skills": [
+      "Traditional Weaving",
+      "Bamboo Seasoning",
+      "Lattice Patterning",
+      "Natural Dyes"
+    ],
+    "monthly_capacity": 150,
+    "current_capacity_available": 120,
+    "languages": [
+      "Telugu",
+      "Hindi"
+    ],
+    "contact_phone": "+91 98480 12345",
+    "contact_email": "rameshwaram.bamboo@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.9,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+    "product_ids": [
+      "prod_bamboo_01",
+      "prod_fc5760ad",
+      "prod_b667fabf",
+      "prod_eefba2e5",
+      "prod_a71ef2a4",
+      "prod_412f4b8e",
+      "prod_4427cb6e",
+      "prod_4fd98a38",
+      "prod_d2e36e0c",
+      "prod_85fc7a83",
+      "prod_b45eecdf",
+      "prod_c1959041",
+      "prod_22de1baf",
+      "prod_9fd85c5d",
+      "prod_7ff1f223",
+      "prod_99b19345",
+      "prod_a536dc9f",
+      "prod_a3c37234",
+      "prod_1cbff473",
+      "prod_8cc6f272",
+      "prod_98428c97",
+      "prod_cf03082e",
+      "prod_0b472bf1",
+      "prod_44461ff4",
+      "prod_ef5fbf2e",
+      "prod_a877184a",
+      "prod_2b1313d4",
+      "prod_4214a8c5",
+      "prod_3d4d8e87",
+      "prod_47676089",
+      "prod_92646d87",
+      "prod_27e8a874",
+      "prod_99e726e8",
+      "prod_5fb416f2",
+      "prod_09276ac5",
+      "prod_d4d60997",
+      "prod_24048e33",
+      "prod_001ea80a",
+      "prod_dca06d1f",
+      "prod_05f6ff8d",
+      "prod_dcda871c",
+      "prod_d2901de1",
+      "prod_04a4400a",
+      "prod_d7ad60bc",
+      "prod_b789424a",
+      "prod_bfa3375f",
+      "prod_bded1a56",
+      "prod_4347f771",
+      "prod_b4dacb7f",
+      "prod_606c424c",
+      "prod_46fbc558",
+      "prod_65b7c5da",
+      "prod_88a71e36",
+      "prod_088e4f47",
+      "prod_583c72dc"
+    ]
+  },
+  {
+    "id": "art_002",
+    "name": "Lakshmi Narayana & Weavers Guild",
+    "craft": "Bamboo & Cane Craft",
+    "experience_years": 22,
+    "location": "Rajahmundry, East Godavari",
+    "state": "Andhra Pradesh",
+    "story": "Leads a cooperative of 15 women bamboo weavers specializing in sturdy, decorative hampers and utility packaging.",
+    "skills": [
+      "Fine Bamboo Split Weaving",
+      "Handles & Lid Crafting",
+      "Natural Polish"
+    ],
+    "monthly_capacity": 230,
+    "current_capacity_available": 190,
+    "languages": [
+      "Telugu"
+    ],
+    "contact_phone": "+91 94401 54321",
+    "contact_email": "lakshmi.coop@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.8,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+    "product_ids": [
+      "prod_bamboo_02"
+    ]
+  },
+  {
+    "id": "art_003",
+    "name": "Venkatachalam Murugan",
+    "craft": "Bamboo & Palm Leaf Artistry",
+    "experience_years": 35,
+    "location": "Madurai",
+    "state": "Tamil Nadu",
+    "story": "State award-winning artisan specializing in intricate lightweight bamboo gift baskets and temple utility wares.",
+    "skills": [
+      "Intricate Bamboo Braiding",
+      "Palm Splitting",
+      "Waterproofing"
+    ],
+    "monthly_capacity": 120,
+    "current_capacity_available": 95,
+    "languages": [
+      "Tamil",
+      "English"
+    ],
+    "contact_phone": "+91 98410 98765",
+    "contact_email": "v.murugan@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.95,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+    "product_ids": [
+      "prod_bamboo_03"
+    ]
+  },
+  {
+    "id": "art_004",
+    "name": "Kashinath Ansari",
+    "craft": "Banarasi Silk Handloom",
+    "experience_years": 30,
+    "location": "Varanasi",
+    "state": "Uttar Pradesh",
+    "story": "Master weaver practicing traditional Kadwa and Kadiyal weaving techniques with pure zari and mulberry silk.",
+    "skills": [
+      "Silk Saree Weaving",
+      "Zari Brocade",
+      "Jacquard Handloom",
+      "Silk Dyeing",
+      "Traditional Motifs"
+    ],
+    "monthly_capacity": 25,
+    "current_capacity_available": 15,
+    "languages": [
+      "Hindi",
+      "Urdu"
+    ],
+    "contact_phone": "+91 94152 33445",
+    "contact_email": "kashinath.silk@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.9,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80",
+    "product_ids": [
+      "prod_silk_01"
+    ]
+  },
+  {
+    "id": "art_005",
+    "name": "Ramji Prajapati",
+    "craft": "Terracotta & Clay Pottery",
+    "experience_years": 24,
+    "location": "Alwar",
+    "state": "Rajasthan",
+    "story": "Dedicated clay potter creating natural porous water vessels, decorative terracotta lamps, and traditional cookware.",
+    "skills": [
+      "Potter Wheel Shaping",
+      "Kiln Firing",
+      "Clay Blending",
+      "Engobe Burnishing"
+    ],
+    "monthly_capacity": 300,
+    "current_capacity_available": 250,
+    "languages": [
+      "Hindi",
+      "Rajasthani"
+    ],
+    "contact_phone": "+91 97840 55667",
+    "contact_email": "ramji.clay@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.75,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+    "product_ids": [
+      "prod_clay_01"
+    ]
+  },
+  {
+    "id": "art_006",
+    "name": "Devaki Gowda",
+    "craft": "Channapatna Wooden Toys & Handicrafts",
+    "experience_years": 18,
+    "location": "Channapatna, Ramanagara",
+    "state": "Karnataka",
+    "story": "GI-certified artisan carving traditional non-toxic wooden toys and home accents using ivory wood and natural vegetable dyes.",
+    "skills": [
+      "Wood Lathe Turning",
+      "Lacquer Polishing",
+      "Natural Pigment Application"
+    ],
+    "monthly_capacity": 200,
+    "current_capacity_available": 160,
+    "languages": [
+      "Kannada",
+      "Telugu",
+      "Hindi"
+    ],
+    "contact_phone": "+91 99800 88776",
+    "contact_email": "devaki.toys@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.85,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+    "product_ids": [
+      "prod_wood_01"
+    ]
+  },
+  {
+    "id": "art_007",
+    "name": "Meenakshi Sundaram",
+    "craft": "Kanchipuram Silk Saree Weaving",
+    "experience_years": 22,
+    "location": "Kanchipuram",
+    "state": "Tamil Nadu",
+    "story": "Award-winning handloom weaver crafting pure mulberry silk sarees with traditional temple borders and korvai interlocking.",
+    "skills": [
+      "Silk Saree Weaving",
+      "Korvai Border",
+      "Zari Brocade",
+      "Handloom Dyeing"
+    ],
+    "monthly_capacity": 40,
+    "current_capacity_available": 30,
+    "languages": [
+      "Tamil",
+      "English"
+    ],
+    "contact_phone": "+91 98421 44556",
+    "contact_email": "meenakshi.silk@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.9,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+    "product_ids": []
+  },
+  {
+    "id": "art_008",
+    "name": "Bhanwar Lal Kumhar",
+    "craft": "Terracotta & Clay Pot Crafting",
+    "experience_years": 20,
+    "location": "Bassi, Jaipur",
+    "state": "Rajasthan",
+    "story": "Master potter producing hand-thrown terracotta pots, matkas, and eco-friendly clay planters using traditional wood-fired kilns.",
+    "skills": [
+      "Pottery Wheel",
+      "Terracotta Sculpting",
+      "Clay Pot Finishing",
+      "Kiln Firing"
+    ],
+    "monthly_capacity": 280,
+    "current_capacity_available": 240,
+    "languages": [
+      "Hindi",
+      "Rajasthani"
+    ],
+    "contact_phone": "+91 98290 66778",
+    "contact_email": "bhanwar.pottery@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.8,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+    "product_ids": []
+  },
+  {
+    "id": "art_009",
+    "name": "Nagarajachar Shilpi",
+    "craft": "Channapatna & Wooden Toy Crafting",
+    "experience_years": 19,
+    "location": "Channapatna, Ramanagara",
+    "state": "Karnataka",
+    "story": "Traditional wooden toy maker specializing in lacquered non-toxic educational toys and figurines.",
+    "skills": [
+      "Wooden Toy Turning",
+      "Natural Lacquer Polish",
+      "Vegetable Dyeing"
+    ],
+    "monthly_capacity": 220,
+    "current_capacity_available": 190,
+    "languages": [
+      "Kannada",
+      "Hindi"
+    ],
+    "contact_phone": "+91 99001 77889",
+    "contact_email": "nagaraj.toys@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.85,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+    "product_ids": []
+  },
+  {
+    "id": "art_010",
+    "name": "Ananya Mondal",
+    "craft": "Eco Jute & Handloom Bag Crafting",
+    "experience_years": 14,
+    "location": "Shantipur, Nadia",
+    "state": "West Bengal",
+    "story": "Leader of a women-led rural collective weaving eco-friendly jute tote bags, market bags, and handloom fabric pouches.",
+    "skills": [
+      "Jute Bag Stitching",
+      "Handloom Bag Weaving",
+      "Block Printing",
+      "Eco Dyeing"
+    ],
+    "monthly_capacity": 320,
+    "current_capacity_available": 280,
+    "languages": [
+      "Bengali",
+      "Hindi"
+    ],
+    "contact_phone": "+91 98300 99001",
+    "contact_email": "ananya.bags@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.88,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+    "product_ids": []
+  },
+  {
+    "id": "art_011",
+    "name": "Satyavati Devi Collective",
+    "craft": "Natural Jute & Textile Bag Guild",
+    "experience_years": 16,
+    "location": "Eluru, West Godavari",
+    "state": "Andhra Pradesh",
+    "story": "Cooperative workshop producing bulk biodegradable jute shopping bags and embroidered cotton tote bags.",
+    "skills": [
+      "Jute Bag Manufacturing",
+      "Textile Bag Tailoring",
+      "Natural Fiber Weaving"
+    ],
+    "monthly_capacity": 260,
+    "current_capacity_available": 220,
+    "languages": [
+      "Telugu",
+      "Hindi"
+    ],
+    "contact_phone": "+91 98481 22334",
+    "contact_email": "satyavati.bags@artisanlink.in",
+    "contact_preference": "Direct Phone / WhatsApp",
+    "rating": 4.82,
+    "verified": true,
+    "avatar_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+    "product_ids": []
+  }
+]

@@ -1,0 +1,7 @@
+# Optional Heavy ML Dependencies (Local GPU/Workstation only, not for Vercel Serverless)
+scikit-learn>=1.0.0
+scipy>=1.10.0
+torch>=2.0.0
+torchvision>=0.15.0
+rembg>=2.0.50
+onnxruntime>=1.16.0

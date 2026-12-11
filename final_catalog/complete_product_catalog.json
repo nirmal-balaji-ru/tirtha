@@ -1,0 +1,480 @@
+{
+  "total_products": 25,
+  "products": [
+    {
+      "id": 1,
+      "filename": "Bamboobasket_gujarati.json",
+      "language": "gujarati",
+      "product_name": "Handmade Wood Basket",
+      "category": "Basket",
+      "description": "Handmade Wood Basket is a handcrafted basket described in the provided product information. It is made from wood. The described color is brown, natural. Dimensions: 30 centimeters. The stated crafting time is 3 days. Usage: It can be used to store and preserve warm items It is beautiful to look at and also useful for everyday use.",
+      "material": "wood",
+      "color": "brown, natural",
+      "dimensions": "30 centimeters",
+      "crafting_time": "3 days",
+      "usage": "It can be used to store and preserve warm items It is beautiful to look at and also useful for everyday use",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "This is a handmade basket made of Vasmati wood, woven in a traditional style. It took 3 days to make, and its color is a natural, pleasant brown. It measures 30 centimeters in size. It can be used to store and preserve warm items. It is beautiful to look at and also useful for everyday use."
+    },
+    {
+      "id": 2,
+      "filename": "Jutebag_gujarati.json",
+      "language": "gujarati",
+      "product_name": "Handmade Bag",
+      "category": "Bag",
+      "description": "Handmade Bag is a handcrafted bag described in the provided product information. The described color is natural. Dimensions: Length: 25 centimeter. Usage: It can be used to carry daily necessities.",
+      "material": null,
+      "color": "natural",
+      "dimensions": "Length: 25 centimeter",
+      "crafting_time": null,
+      "usage": "It can be used to carry daily necessities",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "This is a naturally beautiful bag made by skilled hands, crafted in a progressive manner without any artificial touches. It takes two days to make, and its color is a natural blend of good and bad. The bag is 35 centimeters long and 25 centimeters wide. It can be used to carry daily necessities. It is lightweight and also looks beautiful."
+    },
+    {
+      "id": 3,
+      "filename": "Pot_gujarati.json",
+      "language": "gujarati",
+      "product_name": "Handmade Clay Pot",
+      "category": "Pot",
+      "description": "Handmade Clay Pot is a handcrafted pot described in the provided product information. It is made from clay. The described color is red, brown, natural, reddish-brown. Dimensions: 25 centimeters. Usage: It can be used to create water and hot liquids.",
+      "material": "clay",
+      "color": "red, brown, natural, reddish-brown",
+      "dimensions": "25 centimeters",
+      "crafting_time": null,
+      "usage": "It can be used to create water and hot liquids",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "This is a handmade clay pot made from natural clay. First, the clay is well prepared, and then it is given a final shape. Traditionally, it is then baked in a fire to create it. It takes four days to make. Its color is a natural, reddish-brown clay color. It is 25 centimeters tall. It can be used to create water and hot liquids. Since each pot is handmade, each one will have a unique fragrance."
+    },
+    {
+      "id": 4,
+      "filename": "Shawl_gujarati.json",
+      "language": "gujarati",
+      "product_name": "Handmade Cotton Shawl",
+      "category": "Shawl",
+      "description": "Handmade Cotton Shawl is a handcrafted shawl described in the provided product information. It is made from cotton. The described color is red, white. Usage: It is suitable for everyday wear and can also be used for special occasions This beautiful, hand-woven shawl is ideal for simple decoration.",
+      "material": "cotton",
+      "color": "red, white",
+      "dimensions": null,
+      "crafting_time": null,
+      "usage": "It is suitable for everyday wear and can also be used for special occasions This beautiful, hand-woven shawl is ideal for simple decoration",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "This is a well-made, hand-woven shawl made from fine Guntawala cotton. It has a woven design with intricate patterns, and it took five days to create. Its color is a mixture of red and white. This shawl is twenty-one centimeters long and seventeen centimeters wide. It is suitable for everyday wear and can also be used for special occasions. This beautiful, hand-woven shawl is ideal for simple decoration."
+    },
+    {
+      "id": 5,
+      "filename": "Toy_gujarati.json",
+      "language": "gujarati",
+      "product_name": "Handmade Wood Toy",
+      "category": "Toy",
+      "description": "Handmade Wood Toy is a handcrafted toy described in the provided product information. It is made from wood. The described color is brown, natural. Dimensions: Height: 20 centimeter. The stated crafting time is 3 days. Usage: This is a natural, handmade decorative piece made of wood It can be used as a gift to decorate a home.",
+      "material": "wood",
+      "color": "brown, natural",
+      "dimensions": "Height: 20 centimeter",
+      "crafting_time": "3 days",
+      "usage": "This is a natural, handmade decorative piece made of wood It can be used as a gift to decorate a home",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "This is a natural, handmade decorative piece made of wood. The design is crafted using hand-carved and hand-painted techniques. It takes 3 days to create, and its color is a natural brown. The height of this wooden piece is 20 centimeters. It can be used as a gift to decorate a home. This wooden piece with a simple design is handmade and looks very elegant."
+    },
+    {
+      "id": 6,
+      "filename": "Bamboobasket_hindi.json",
+      "language": "hindi",
+      "product_name": "Handmade Bamboo Basket",
+      "category": "Basket",
+      "description": "Handmade Bamboo Basket is a handcrafted basket described in the provided product information. It is made from bamboo. The described color is red, brown, natural, light brown. Dimensions: 30 centimeters. The stated crafting time is 3 days. Usage: It can be used to store and store goods in the house It is not only beautiful to look at but also very useful for daily use.",
+      "material": "bamboo",
+      "color": "red, brown, natural, light brown",
+      "dimensions": "30 centimeters",
+      "crafting_time": "3 days",
+      "usage": "It can be used to store and store goods in the house It is not only beautiful to look at but also very useful for daily use",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "The name of my product is a bamboo basket. It is a completely handmade basket made of bamboo. This basket is prepared using a traditional weaving method. It takes 3 days to make. Its color is a natural light brown. Its size is 30 centimeters. It can be used to store and store goods in the house. It is not only beautiful to look at but also very useful for daily use."
+    },
+    {
+      "id": 7,
+      "filename": "Jutebag_hindi.json",
+      "language": "hindi",
+      "product_name": "Handmade Jute Bag",
+      "category": "Bag",
+      "description": "Handmade Jute Bag is a handcrafted bag described in the provided product information. It is made from jute, fiber, fibers. The described color is red, brown, natural, light brown. Dimensions: Length: 25 centimeter. The stated crafting time is 2 days. Usage: It can be used to carry everyday items.",
+      "material": "jute, fiber, fibers",
+      "color": "red, brown, natural, light brown",
+      "dimensions": "Length: 25 centimeter",
+      "crafting_time": "2 days",
+      "usage": "It can be used to carry everyday items",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "My product is a handmade jute bag, made from natural jute fibers. This bag is prepared in a traditional way by hand-sewing. It takes 2 days to make. Its color is a natural light brown, the bag is 35 centimeters long and 25 centimeters wide. It can be used to carry everyday items. It is a light and beautifully handmade bag."
+    },
+    {
+      "id": 8,
+      "filename": "Pot_hindi.json",
+      "language": "hindi",
+      "product_name": "Handmade Clay Pot",
+      "category": "Pot",
+      "description": "Handmade Clay Pot is a handcrafted pot described in the provided product information. It is made from clay. The described color is red, natural. Dimensions: Height: 25 centimeter. The stated crafting time is 4 days. Usage: It can be used for storing water and for home decoration Each pot has a slightly different and special look because it is made by hand.",
+      "material": "clay",
+      "color": "red, natural",
+      "dimensions": "Height: 25 centimeter",
+      "crafting_time": "4 days",
+      "usage": "It can be used for storing water and for home decoration Each pot has a slightly different and special look because it is made by hand",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "The name of my product is a clay pot. It is a hand-crafted pot made from natural clay. The clay is shaped and prepared in a traditional way, and then it is fired. It takes 4 days to make this pot. Its color is like natural red clay. Its height is 25 centimeters. It can be used for storing water and for home decoration. Each pot has a slightly different and special look because it is made by hand."
+    },
+    {
+      "id": 9,
+      "filename": "Shawl_hindi.json",
+      "language": "hindi",
+      "product_name": "Handmade Cotton Shawl",
+      "category": "Shawl",
+      "description": "Handmade Cotton Shawl is a handcrafted shawl described in the provided product information. It is made from cotton. The described color is white, blue. Dimensions: Length: 180 centimeter, Width: 70 centimeter. The stated crafting time is 5 days. Usage: It can be used for winter wear and everyday use.",
+      "material": "cotton",
+      "color": "white, blue",
+      "dimensions": "Length: 180 centimeter, Width: 70 centimeter",
+      "crafting_time": "5 days",
+      "usage": "It can be used for winter wear and everyday use",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "My product is a handmade cotton shawl, made by hand-knitting with high-quality cotton threads. It takes 5 days to make this shawl using traditional weaving methods, and it comes in blue and white colors. The shawl is a blend of materials, with a length of 180 centimeters and a width of 70 centimeters. It can be used for winter wear and everyday use. This is a simple and beautiful hand-knitted shawl."
+    },
+    {
+      "id": 10,
+      "filename": "Toy_hindi.json",
+      "language": "hindi",
+      "product_name": "Handmade Wood Toy",
+      "category": "Toy",
+      "description": "Handmade Wood Toy is a handcrafted toy described in the provided product information. It is made from wood. The described color is brown, natural. Dimensions: Height: 20 centimeter. The stated crafting time is 3 days. Usage: The name of my product is a decorative wooden toy Its color is natural brown, the height of the toy is 20 centimeters, it can be used to decorate the house or as a gift.",
+      "material": "wood",
+      "color": "brown, natural",
+      "dimensions": "Height: 20 centimeter",
+      "crafting_time": "3 days",
+      "usage": "The name of my product is a decorative wooden toy Its color is natural brown, the height of the toy is 20 centimeters, it can be used to decorate the house or as a gift",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "The name of my product is a decorative wooden toy. It is a handmade toy made from natural wood. The wood is hand-carved in a traditional way to create this toy. It takes 3 days to make. Its color is natural brown, the height of the toy is 20 centimeters, it can be used to decorate the house or as a gift. It is a beautiful handmade wooden toy with a simple design."
+    },
+    {
+      "id": 11,
+      "filename": "Bamboobasket_malayalam.json",
+      "language": "malayalam",
+      "product_name": "Handmade Bamboo Basket",
+      "category": "Basket",
+      "description": "Handmade Bamboo Basket is a handcrafted basket described in the provided product information. It is made from bamboo. The described color is brown, natural, light brown. Usage: It can be used to store and keep things at home Also, it is very convenient to use daily.",
+      "material": "bamboo",
+      "color": "brown, natural, light brown",
+      "dimensions": null,
+      "crafting_time": null,
+      "usage": "It can be used to store and keep things at home Also, it is very convenient to use daily",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "Bamboos basket. This is a basket made of bamboo. We weave it in the traditional way. It takes three days to make. Its color is a natural light brown. Its size is thirty centimeters. It can be used to store and keep things at home. It looks beautiful. Also, it is very convenient to use daily."
+    },
+    {
+      "id": 12,
+      "filename": "Jutebag_malayalam.json",
+      "language": "malayalam",
+      "product_name": "Handmade Jute Bag",
+      "category": "Bag",
+      "description": "Handmade Jute Bag is a handcrafted bag described in the provided product information. It is made from jute, fiber. The described color is brown, natural, light brown. Usage: It can be used to carry daily necessities.",
+      "material": "jute, fiber",
+      "color": "brown, natural, light brown",
+      "dimensions": null,
+      "crafting_time": null,
+      "usage": "It can be used to carry daily necessities",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "Handmade Jute Bag. This is a bag made from natural jute fiber. It is made by hand stitching and is crafted in a traditional style. It takes two days to make. Its color is a natural light brown. The bag is thirty-five centimeters long and twenty-five centimeters wide. It can be used to carry daily necessities. It is a lightweight and beautiful handmade item."
+    },
+    {
+      "id": 13,
+      "filename": "Pot_malayalam.json",
+      "language": "malayalam",
+      "product_name": "Handmade Clay Pot",
+      "category": "Pot",
+      "description": "Handmade Clay Pot is a handcrafted pot described in the provided product information. It is made from clay. The described color is red, natural. Usage: It can be used to store water and decorate the house.",
+      "material": "clay",
+      "color": "red, natural",
+      "dimensions": null,
+      "crafting_time": null,
+      "usage": "It can be used to store water and decorate the house",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "Terracotta clay pot. This is a clay pot made of natural clay. The clay is first prepared well, shaped, and made in the traditional way, and then baked in a kiln. It takes four days to make this. Its color is like the color of natural red clay. Its height is twenty-five centimeters. It can be used to store water and decorate the house. Since each pot is made by hand, each one has a different beauty."
+    },
+    {
+      "id": 14,
+      "filename": "Shawl_malayalam.json",
+      "language": "malayalam",
+      "product_name": "Handmade Cotton Shawl",
+      "category": "Shawl",
+      "description": "Handmade Cotton Shawl is a handcrafted shawl described in the provided product information. It is made from cotton. The described color is white, blue. Dimensions: Length: 150 centimeter, Width: 70 centimeter. Usage: It is good for wearing in winter and for daily use.",
+      "material": "cotton",
+      "color": "white, blue",
+      "dimensions": "Length: 150 centimeter, Width: 70 centimeter",
+      "crafting_time": null,
+      "usage": "It is good for wearing in winter and for daily use",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "Handwoven cotton shawl. This is a shawl woven from high-quality cotton yarn. We make it using traditional weaving methods. It takes five days to make. Its color is a combination of blue and white. The length of the shawl is 150 centimeters and the width is 70 centimeters. It is good for wearing in winter and for daily use. Although it has a simple design, it is a very beautiful handwoven shawl to look at."
+    },
+    {
+      "id": 15,
+      "filename": "Toy_malayalam.json",
+      "language": "malayalam",
+      "product_name": "Handmade Wood Toy",
+      "category": "Toy",
+      "description": "Handmade Wood Toy is a handcrafted toy described in the provided product information. It is made from wood. The described color is brown, natural. Usage: Wooden decorative toy This is a decorative bomb made of natural wood.",
+      "material": "wood",
+      "color": "brown, natural",
+      "dimensions": null,
+      "crafting_time": null,
+      "usage": "Wooden decorative toy This is a decorative bomb made of natural wood",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "Wooden decorative toy. This is a decorative bomb made of natural wood. The bomb is made in the traditional way by hand carving the wood. It takes three days to make. Its color is natural brown. The height of the bomb is twenty centimeters. It can be used to decorate the house and as a gift. It is a beautiful handicraft made in a simple form."
+    },
+    {
+      "id": 16,
+      "filename": "Bamboobasket_tamil.json",
+      "language": "tamil",
+      "product_name": "Handmade Bamboo Basket",
+      "category": "Basket",
+      "description": "Handmade Bamboo Basket is a handcrafted basket described in the provided product information. It is made from bamboo, jute. The described color is brown, silver, natural. Dimensions: 30 centimeters. The stated crafting time is 3 days. Usage: We use these baskets to store our household items or to keep things safe It looks beautiful and is convenient to use every day.",
+      "material": "bamboo, jute",
+      "color": "brown, silver, natural",
+      "dimensions": "30 centimeters",
+      "crafting_time": "3 days",
+      "usage": "We use these baskets to store our household items or to keep things safe It looks beautiful and is convenient to use every day",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "Bamboo bag, these are baskets made of bamboo by hand. We make these using traditional weaving methods. It takes 3 days to weave. Its color is silvery brown. It is about 30 centimeters in size. We use these baskets to store our household items or to keep things safe. It looks beautiful and is convenient to use every day. Jute bag, this is natural, this is natural jute."
+    },
+    {
+      "id": 17,
+      "filename": "Jutebag_tamil.json",
+      "language": "tamil",
+      "product_name": "Handmade Jute Bag",
+      "category": "Bag",
+      "description": "Handmade Jute Bag is a handcrafted bag described in the provided product information. It is made from jute, fiber. The described color is brown, silver, natural. Dimensions: Length: 25 centimeter. Usage: We use it to store rice and grains.",
+      "material": "jute, fiber",
+      "color": "brown, silver, natural",
+      "dimensions": "Length: 25 centimeter",
+      "crafting_time": null,
+      "usage": "We use it to store rice and grains",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "This is a jute bag. It is made from natural jute fiber. We make it by hand, using traditional methods. It takes two days to make. Its color is silvery brown, and it is 35 centimeters long and 25 centimeters wide. We use it to store rice and grains. It is very light and beautiful."
+    },
+    {
+      "id": 18,
+      "filename": "Pot_tamil.json",
+      "language": "tamil",
+      "product_name": "Handmade Clay Pot",
+      "category": "Pot",
+      "description": "Handmade Clay Pot is a handcrafted pot described in the provided product information. It is made from clay. The described color is red. Dimensions: Height: 25 centimeter. Usage: We use it to store water and to decorate the house.",
+      "material": "clay",
+      "color": "red",
+      "dimensions": "Height: 25 centimeter",
+      "crafting_time": null,
+      "usage": "We use it to store water and to decorate the house",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "This earthenware pot is made from clay. Previously, earthenware pots were shaped by preparing the soil in a traditional way, and then they were shown in the fire. It takes four days to make this. It is red in color, and its height is 25 centimeters. We use it to store water and to decorate the house. Each one has a unique appearance."
+    },
+    {
+      "id": 19,
+      "filename": "Shawl_tamil.json",
+      "language": "tamil",
+      "product_name": "Handmade Cotton Shawl",
+      "category": "Shawl",
+      "description": "Handmade Cotton Shawl is a handcrafted shawl described in the provided product information. It is made from cotton. The described color is white, blue. Dimensions: Length: 70 centimeter. The stated crafting time is 5 days. Usage: It is good to wear in winter, and you can even use it daily.",
+      "material": "cotton",
+      "color": "white, blue",
+      "dimensions": "Length: 70 centimeter",
+      "crafting_time": "5 days",
+      "usage": "It is good to wear in winter, and you can even use it daily",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "This is a high-quality, hand-woven shawl made from fine cotton yarn. We make it using traditional weaving methods. It takes 5 days to make. Its color is a mixture of blue and white. It is 180 centimeters long and 70 centimeters wide. It is good to wear in winter, and you can even use it daily. Although it is simple, it looks beautiful."
+    },
+    {
+      "id": 20,
+      "filename": "Toy_tamil.json",
+      "language": "tamil",
+      "product_name": "Handmade Wood Toy",
+      "category": "Toy",
+      "description": "Handmade Wood Toy is a handcrafted toy described in the provided product information. It is made from wood. The described color is brown, natural. Usage: This is a handmade decorative doll made from natural wood It can be used as a home decoration or even as a gift.",
+      "material": "wood",
+      "color": "brown, natural",
+      "dimensions": null,
+      "crafting_time": null,
+      "usage": "This is a handmade decorative doll made from natural wood It can be used as a home decoration or even as a gift",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "This is a handmade decorative doll made from natural wood. We make this doll in the traditional way by handcarving the wood. It takes three days to make. Its color is natural brown. It is twenty centimeters tall. It can be used as a home decoration or even as a gift. It is a beautiful handmade model doll with a simple design."
+    },
+    {
+      "id": 21,
+      "filename": "Bamboobasket_telugu.json",
+      "language": "telugu",
+      "product_name": "Handmade Bamboo Basket",
+      "category": "Basket",
+      "description": "Handmade Bamboo Basket is a handcrafted basket described in the provided product information. It is made from bamboo. The described color is brown, natural, light brown. Dimensions: 30 centimeters. The stated crafting time is 3 days. Usage: It can be used to store household items Besides being beautiful, it is also very useful for daily use.",
+      "material": "bamboo",
+      "color": "brown, natural, light brown",
+      "dimensions": "30 centimeters",
+      "crafting_time": "3 days",
+      "usage": "It can be used to store household items Besides being beautiful, it is also very useful for daily use",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "My product is called a bamboo basket, a completely handmade basket made of bamboo. We make the basket using traditional weaving methods. It takes 3 days to make. Its color is a natural light brown. Its size is 30 centimeters. It can be used to store household items. Besides being beautiful, it is also very useful for daily use."
+    },
+    {
+      "id": 22,
+      "filename": "Jutebag_telugu.json",
+      "language": "telugu",
+      "product_name": "Handmade Jute Bag",
+      "category": "Bag",
+      "description": "Handmade Jute Bag is a handcrafted bag described in the provided product information. It is made from jute, fiber. The described color is brown, natural, light brown. Dimensions: Length: 25 centimeter. The stated crafting time is 2 days. Usage: It can be used to carry items daily.",
+      "material": "jute, fiber",
+      "color": "brown, natural, light brown",
+      "dimensions": "Length: 25 centimeter",
+      "crafting_time": "2 days",
+      "usage": "It can be used to carry items daily",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "The name of my product is a handmade jute bag. It is made from natural jute fiber. This bag is sewn by hand using traditional methods. It takes 2 days to make. Its color is a natural light brown. The size of the bag is 30.5 centimeters long and 25 centimeters wide. It can be used to carry items daily. It is a lightweight and beautiful handmade bag."
+    },
+    {
+      "id": 23,
+      "filename": "Pot_telugu.json",
+      "language": "telugu",
+      "product_name": "Handmade Clay Pot",
+      "category": "Pot",
+      "description": "Handmade Clay Pot is a handcrafted pot described in the provided product information. It is made from clay. The described color is red, natural. Dimensions: Height: 25 centimeter. The stated crafting time is 4 days. Usage: It can be used for storing water and for home decoration Each pot has a unique look because it is made by hand.",
+      "material": "clay",
+      "color": "red, natural",
+      "dimensions": "Height: 25 centimeter",
+      "crafting_time": "4 days",
+      "usage": "It can be used for storing water and for home decoration Each pot has a unique look because it is made by hand",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "My product is called a clay pot. It is a hand-made pot made from natural clay. The clay is shaped into a form, then made in a traditional way, and finally baked. It takes 4 days to make this pot. Its color is a natural red clay color. Its height is 25 centimeters. It can be used for storing water and for home decoration. Each pot has a unique look because it is made by hand."
+    },
+    {
+      "id": 24,
+      "filename": "Shawl_telugu.json",
+      "language": "telugu",
+      "product_name": "Handmade Cotton Shawl",
+      "category": "Shawl",
+      "description": "Handmade Cotton Shawl is a handcrafted shawl described in the provided product information. It is made from cotton. The described color is red, white, blue. The stated crafting time is 5 days. Usage: It can be used for wearing in winter and for daily use.",
+      "material": "cotton",
+      "color": "red, white, blue",
+      "dimensions": null,
+      "crafting_time": "5 days",
+      "usage": "It can be used for wearing in winter and for daily use",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "My product is a hand-woven cotton shawl. It is made by hand from high-quality cotton thread. It takes 5 days to make the shawl using the traditional weaving method. Its color is a combination of blue and white. The shawl is one hundred and eighty centimeters long and seventy centimeters wide. It can be used for wearing in winter and for daily use. It is a simple and beautiful hand-woven shawl."
+    },
+    {
+      "id": 25,
+      "filename": "Toy_telugu.json",
+      "language": "telugu",
+      "product_name": "Handmade Wood Toy",
+      "category": "Toy",
+      "description": "Handmade Wood Toy is a handcrafted toy described in the provided product information. It is made from wood. The described color is brown, natural. Dimensions: 20 centimeters. The stated crafting time is 3 days. Usage: My product is a decorative wooden doll It can be used to decorate a house or as a gift.",
+      "material": "wood",
+      "color": "brown, natural",
+      "dimensions": "20 centimeters",
+      "crafting_time": "3 days",
+      "usage": "My product is a decorative wooden doll It can be used to decorate a house or as a gift",
+      "features": [
+        "Handcrafted",
+        "Traditional artisan product"
+      ],
+      "price": null,
+      "original_english_translation": "My product is a decorative wooden doll. It is a handmade doll made from natural wood. We make this doll by hand carving the wood in a traditional way. It takes 3 days to make. It has a natural brown color. The doll is 20 centimeters tall. It can be used to decorate a house or as a gift. It is a beautiful handmade wooden doll with a simple design."
+    }
+  ]
+}

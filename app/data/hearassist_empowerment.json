@@ -1,0 +1,572 @@
+{
+  "craft_pathways": [
+    {
+      "id": "Basket",
+      "title": "Bamboo & Cane Basketry",
+      "icon": "shopping_basket",
+      "time_to_learn": "2–3 Weeks (Basics)",
+      "starter_kit_cost": "₹800 – ₹1,500",
+      "avg_market_price": "₹450 – ₹1,450 / unit",
+      "accessibility_note": "100% visual & tactile craft. Step-by-step pattern diagrams and captioned/ISL demonstrations make it ideal for deaf learners.",
+      "stages": [
+        {
+          "step": 1,
+          "title": "Material Selection & Bamboo Seasoning",
+          "duration": "Days 1–3",
+          "summary": "Learn to select mature bamboo culms, split them into uniform strips using a curved splitting knife, and sun-dry or smoke-season to prevent moisture damage.",
+          "checklist": [
+            "Identify 2–3 year mature green/yellow bamboo",
+            "Split culms into even 4mm–6mm weaving strips",
+            "Soak strips in water for 2 hours before bending"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Base Weaving & Rim Structuring",
+          "duration": "Days 4–8",
+          "summary": "Master the cross-plait and hexagonal base weave. Build vertical ribs and lock the circular rim with cane lashing.",
+          "checklist": [
+            "Form an 8-strip star base with tight center lock",
+            "Bend vertical spokes upward at 90° while damp",
+            "Weave 6–10 horizontal rows using over-under pattern"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Natural Dyeing & Eco-Finishing",
+          "duration": "Days 9–12",
+          "summary": "Apply organic turmeric, indigo, or madder-root dyes, trim stray fibers cleanly, and finish with natural beeswax or linseed oil.",
+          "checklist": [
+            "Sand rough bamboo edges with fine-grit paper",
+            "Apply natural plant-based dye or clear eco-polish",
+            "Dry in shade for 24 hours before stacking"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Sell on TIRTHA (Text & Photo Mode)",
+          "duration": "Days 13–14",
+          "summary": "Snap a photo of your finished basket in TIRTHA's AI Vision Studio, type your craft details in text, generate your fair-wage price, and join a regional Basketry Guild.",
+          "checklist": [
+            "Upload product photo to AI Vision Studio",
+            "Enter craft details in text (no voice needed)",
+            "Publish ONDC catalog & join B2B Guild Pool"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "SCPwD — PwD Handicraft & Bamboo Artisan Training",
+          "provider": "Skill Council for Persons with Disability (Govt. of India)",
+          "format": "Deaf & PwD Exclusive • ISL",
+          "url": "https://scpwd.in/",
+          "access_steps": [
+            "Click 'Open Resource' to open the official SCPwD portal.",
+            "Select 'Training' → 'Qualification Packs' in the top menu.",
+            "Choose 'Handicrafts & Carpet' / 'Bamboo Artisan' adapted for PwD learners.",
+            "Click 'Find Training Centre', pick your State/District, and register with your UDID."
+          ]
+        },
+        {
+          "title": "ISLRTC — Indian Sign Language Craft & Tool Vocabulary",
+          "provider": "Indian Sign Language Research & Training Centre",
+          "format": "Indian Sign Language (ISL)",
+          "url": "https://islrtc.nic.in/",
+          "access_steps": [
+            "Click 'Open Resource' to open the official ISLRTC portal.",
+            "Open 'ISL Dictionary / E-Content' from the main menu.",
+            "Search for workshop, tool, measurement, and craft terms in Indian Sign Language.",
+            "Watch the silent ISL video demonstrations to learn standard craft signs."
+          ]
+        },
+        {
+          "title": "Bamboo Basket Weaving — Captioned (CC) Tutorials",
+          "provider": "YouTube (Subtitles / CC Filtered)",
+          "format": "Captioned / Visual-Only",
+          "url": "https://www.youtube.com/results?search_query=bamboo+basket+weaving+for+beginners&sp=EgIoAQ%253D%253D",
+          "access_steps": [
+            "Click 'Open Resource' (pre-filtered for Subtitles / Closed Captions).",
+            "Pick any beginner bamboo basket tutorial from the results.",
+            "Click the 'CC' icon in the video player to turn on English/regional captions.",
+            "Follow the visual strip-splitting & star-base steps at 0.75× playback speed if needed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Saree",
+      "title": "Handloom Silk Saree Weaving",
+      "icon": "checkroom",
+      "time_to_learn": "4–6 Weeks (Foundations)",
+      "starter_kit_cost": "₹2,500 – ₹5,000 (Starter Frame / Bobbins)",
+      "avg_market_price": "₹3,200 – ₹9,500 / unit",
+      "accessibility_note": "Handloom weaving relies on visual pattern counting (jacquard/dobby cards) and rhythmic hand-foot coordination—fully accessible without hearing.",
+      "stages": [
+        {
+          "step": 1,
+          "title": "Yarn Preparation, Bobbin Winding & Warping",
+          "duration": "Week 1",
+          "summary": "Understand raw mulberry silk counts, wind weft pirns on a charkha, and align warp threads cleanly across the reed.",
+          "checklist": [
+            "Sort warp and weft silk threads by denier/thickness",
+            "Wind 10+ uniform bobbins without knots",
+            "Thread warp yarns through heddles and reed"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Plain Weave & Temple Border (Korvai) Basics",
+          "duration": "Weeks 2–3",
+          "summary": "Practice consistent shuttle throwing, even beater tension, and basic contrast border interlocking.",
+          "checklist": [
+            "Maintain uniform selvedge edges on both sides",
+            "Practice 3-shuttle border contrast alignment",
+            "Inspect cloth density visually every 10 cm"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Zari Motifs & Pallu Finishing",
+          "duration": "Week 4",
+          "summary": "Incorporate simple geometric zari motifs using visual graph-paper charts and finish saree tassels (kuchus).",
+          "checklist": [
+            "Read a 10×10 motif graph chart accurately",
+            "Weave clean zari buttis without loose floats",
+            "Twist and knot uniform pallu fringes"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Quality Check & TIRTHA B2B Listing",
+          "duration": "Weeks 5–6",
+          "summary": "Measure exact saree length (5.5m + 0.8m blouse), photograph in natural light, and list via TIRTHA's fair-wage pricing engine.",
+          "checklist": [
+            "Verify 6.3m total length & defect-free weave",
+            "Generate bilingual catalog & Craft Passport",
+            "Connect with boutique & bridal B2B buyers"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "SCPwD — PwD Handloom & Textile Weaving Courses",
+          "provider": "Skill Council for Persons with Disability (Govt. of India)",
+          "format": "Deaf & PwD Exclusive • ISL",
+          "url": "https://scpwd.in/",
+          "access_steps": [
+            "Click 'Open Resource' to visit the SCPwD portal.",
+            "Open 'Training' → 'Qualification Packs' and select 'Textile & Handloom'.",
+            "Review the PwD-adapted handloom weaver curriculum.",
+            "Click 'Find Training Centre' to locate an ISL-supported center in your district."
+          ]
+        },
+        {
+          "title": "NIOS — Vocational Handloom & Textile Courses for Deaf Learners",
+          "provider": "National Institute of Open Schooling (Govt. of India)",
+          "format": "ISL & Visual Self-Paced",
+          "url": "https://www.nios.ac.in/",
+          "access_steps": [
+            "Click 'Open Resource' to open the official NIOS portal.",
+            "Select 'Vocational Education' → 'Courses / Study Material' from the menu.",
+            "Look for 'Handloom Weaving' and 'Indian Sign Language (ISL)' learner support.",
+            "Download the illustrated PDF manuals or enroll online via your UDID."
+          ]
+        },
+        {
+          "title": "Handloom Silk Saree Weaving — Captioned (CC) Demos",
+          "provider": "YouTube (Subtitles / CC Filtered)",
+          "format": "Captioned / Visual-Only",
+          "url": "https://www.youtube.com/results?search_query=handloom+silk+saree+weaving+process&sp=EgIoAQ%253D%253D",
+          "access_steps": [
+            "Click 'Open Resource' (pre-filtered for Subtitles / Closed Captions).",
+            "Choose a step-by-step handloom silk weaving video.",
+            "Enable 'CC' (Subtitles) in the bottom-right of the video player.",
+            "Observe warp-threading, shuttle throw, and border interlocking visually."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Pot",
+      "title": "Terracotta & Clay Pottery",
+      "icon": "emoji_objects",
+      "time_to_learn": "2–4 Weeks (Basics)",
+      "starter_kit_cost": "₹1,200 – ₹3,000",
+      "avg_market_price": "₹250 – ₹650 / unit",
+      "accessibility_note": "Pottery is a tactile, visual craft where clay thickness, centering, and firing color are judged entirely by sight and touch.",
+      "stages": [
+        {
+          "step": 1,
+          "title": "Clay Preparation & Wedging",
+          "duration": "Days 1–3",
+          "summary": "Sieve natural river/terracotta clay, remove stones, mix with fine sand, and wedge thoroughly to eliminate air bubbles.",
+          "checklist": [
+            "Sieve dry clay through fine mesh",
+            "Mix 80% clay + 20% fine sand with water",
+            "Wedge clay 30+ times until smooth and bubble-free"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Wheel Centering & Basic Vessel Shaping",
+          "duration": "Days 4–10",
+          "summary": "Center clay on a manual or electric potter's wheel, open the cylinder, and pull even walls for pots, diyas, and planters.",
+          "checklist": [
+            "Center a 500g clay ball with steady hand pressure",
+            "Pull uniform 6mm–8mm wall thickness",
+            "Cut cleanly from wheel with wire tool"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Trimming, Slip Decoration & Kiln Firing",
+          "duration": "Days 11–18",
+          "summary": "Trim leather-hard pots, apply red/white engobe slip patterns, dry completely, and fire in a traditional or smokeless kiln.",
+          "checklist": [
+            "Air-dry vessels until leather-hard before trimming",
+            "Bone-dry completely (3–5 days) before firing",
+            "Verify even terracotta-red finish after cooling"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Packaging & Bulk Supply on TIRTHA",
+          "duration": "Days 19–21",
+          "summary": "Pack fragile pottery in corrugated honeycomb dividers and fulfill urban restaurant & festive bulk orders via TIRTHA.",
+          "checklist": [
+            "Test shock-safe packaging with straw/cardboard",
+            "Calculate fair kiln + clay + labor price",
+            "Join Rajasthan/Regional Pottery Guilds"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "SCPwD — PwD Pottery & Ceramic Craft Skill Portal",
+          "provider": "Skill Council for Persons with Disability (Govt. of India)",
+          "format": "Deaf & PwD Exclusive • ISL",
+          "url": "https://scpwd.in/",
+          "access_steps": [
+            "Click 'Open Resource' to open the SCPwD portal.",
+            "Go to 'Training' → 'Training Partners / Centres'.",
+            "Filter by your State to find PwD-friendly pottery & clay craft batches.",
+            "Apply with your UDID card and Aadhaar at the selected center."
+          ]
+        },
+        {
+          "title": "ISLRTC — Indian Sign Language E-Content & Workshop Signs",
+          "provider": "Indian Sign Language Research & Training Centre",
+          "format": "Indian Sign Language (ISL)",
+          "url": "https://islrtc.nic.in/",
+          "access_steps": [
+            "Click 'Open Resource' to visit the official ISLRTC website.",
+            "Open 'ISL Dictionary' / 'Video Library' from the menu.",
+            "Browse tool, clay, water, heat, and measurement signs in ISL.",
+            "Use these standard ISL signs when collaborating in guild workshops."
+          ]
+        },
+        {
+          "title": "Terracotta Potter Wheel — Captioned (CC) Tutorials",
+          "provider": "YouTube (Subtitles / CC Filtered)",
+          "format": "Captioned / Visual-Only",
+          "url": "https://www.youtube.com/results?search_query=pottery+wheel+for+beginners+step+by+step&sp=EgIoAQ%253D%253D",
+          "access_steps": [
+            "Click 'Open Resource' (pre-filtered for Subtitles / Closed Captions).",
+            "Select a beginner wheel-centering & vessel-pulling video.",
+            "Turn on 'CC' captions and watch hand placement closely.",
+            "Practice each step (coning, centering, opening, pulling) one stage at a time."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Toy",
+      "title": "Channapatna & Wooden Toy Crafting",
+      "icon": "toys",
+      "time_to_learn": "3–4 Weeks (Basics)",
+      "starter_kit_cost": "₹1,500 – ₹3,500",
+      "avg_market_price": "₹400 – ₹1,450 / unit",
+      "accessibility_note": "Wood turning and natural lacquer polishing rely on visual symmetry gauges and eye-hand precision—no audio cues required (use standard eye/dust protection).",
+      "stages": [
+        {
+          "step": 1,
+          "title": "Wood Seasoning & Blank Turning",
+          "duration": "Week 1",
+          "summary": "Select soft ivory wood (Wrightia tinctoria) or seasoned haldu wood, cut cylindrical blanks, and mount safely on the lathe.",
+          "checklist": [
+            "Inspect seasoned wood for cracks or knots",
+            "Mount blank securely between lathe centers",
+            "Wear safety goggles and dust mask"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Chisel Shaping & Sanding",
+          "duration": "Week 2",
+          "summary": "Use gouges and skew chisels to carve smooth rounded toy shapes (stacking rings, spinning tops, animal figurines) and sand to a silky finish.",
+          "checklist": [
+            "Round corners safely for child-safe toys",
+            "Progress from 120-grit to 400-grit sandpaper",
+            "Check symmetry visually with calipers"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Natural Vegetable-Dye Lacquer Polishing",
+          "duration": "Week 3",
+          "summary": "Apply non-toxic lac sticks colored with turmeric, indigo, and kumkum onto the spinning wood, then buff with screw-pine leaf.",
+          "checklist": [
+            "Heat-bond natural lac evenly while turning",
+            "Buff to a mirror gloss using screw-pine (keora) leaf",
+            "Confirm zero toxic chemical paints used"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "GI-Tag Certification & TIRTHA Export Catalog",
+          "duration": "Week 4",
+          "summary": "Generate a child-safe, eco-certified product listing on TIRTHA and connect with educational & corporate gifting buyers.",
+          "checklist": [
+            "Highlight non-toxic vegetable dyes in catalog",
+            "Set fair labor-hour pricing in TIRTHA",
+            "Fulfill 200+ unit orders via Karnataka Toy Guild"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "SCPwD — PwD Woodcraft & Toy-Making Skill Training",
+          "provider": "Skill Council for Persons with Disability (Govt. of India)",
+          "format": "Deaf & PwD Exclusive • ISL",
+          "url": "https://scpwd.in/",
+          "access_steps": [
+            "Click 'Open Resource' to open the SCPwD portal.",
+            "Open 'Training' → 'Qualification Packs' for Handicrafts & Woodwork.",
+            "Check safety & visual-workshop accommodations for deaf trainees.",
+            "Locate your nearest SCPwD center and register with your UDID."
+          ]
+        },
+        {
+          "title": "NIOS — Deaf-Accessible Vocational Woodworking & Design",
+          "provider": "National Institute of Open Schooling (Govt. of India)",
+          "format": "ISL & Visual Self-Paced",
+          "url": "https://www.nios.ac.in/",
+          "access_steps": [
+            "Click 'Open Resource' to visit the official NIOS portal.",
+            "Open 'Vocational Education' and browse Carpentry / Craft modules.",
+            "Access illustrated PDF study guides and ISL-supported courseware.",
+            "Enroll at a nearby NIOS Accredited Vocational Institute (AVI)."
+          ]
+        },
+        {
+          "title": "Channapatna Wooden Toy Turning — Captioned (CC) Guides",
+          "provider": "YouTube (Subtitles / CC Filtered)",
+          "format": "Captioned / Visual-Only",
+          "url": "https://www.youtube.com/results?search_query=channapatna+wooden+toys+making+process&sp=EgIoAQ%253D%253D",
+          "access_steps": [
+            "Click 'Open Resource' (pre-filtered for Subtitles / Closed Captions).",
+            "Open a Channapatna lacquerware / wood-turning demonstration.",
+            "Enable 'CC' captions to read tool names and safety notes.",
+            "Follow the lathe mounting, chisel angle, and lac-stick polishing sequence."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Bag",
+      "title": "Jute & Handloom Textile Bags",
+      "icon": "work_outline",
+      "time_to_learn": "1–2 Weeks (Basics)",
+      "starter_kit_cost": "₹1,000 – ₹2,500",
+      "avg_market_price": "₹180 – ₹450 / unit",
+      "accessibility_note": "Pattern cutting, stitching, and block printing are purely visual skills with fast learning curves and high corporate bulk demand.",
+      "stages": [
+        {
+          "step": 1,
+          "title": "Jute Fabric Grading & Pattern Cutting",
+          "duration": "Days 1–3",
+          "summary": "Measure and cut laminated or raw jute canvas and cotton lining using cardboard templates for tote, lunch, and conference bags.",
+          "checklist": [
+            "Prepare reusable cardboard pattern templates",
+            "Cut front, back, gusset, and handle panels cleanly",
+            "Check grain alignment to prevent fraying"
+          ]
+        },
+        {
+          "step": 2,
+          "title": "Reinforced Stitching & Handle Assembly",
+          "duration": "Days 4–7",
+          "summary": "Sew gussets, box-stitch cotton/cane handles for 10kg+ load strength, and finish inner seams with piping.",
+          "checklist": [
+            "Use heavy-duty needle (size 16–18) for jute",
+            "Reinforce handle joints with X-box stitching",
+            "Test bag with 8kg weight for seam strength"
+          ]
+        },
+        {
+          "step": 3,
+          "title": "Block Printing & Eco-Branding",
+          "duration": "Days 8–10",
+          "summary": "Add traditional wooden block prints or clean eco-ink logos for corporate events and plastic-ban retail buyers.",
+          "checklist": [
+            "Align wooden print blocks using grid chalk marks",
+            "Use water-based non-toxic textile inks",
+            "Heat-set prints cleanly with a dry iron"
+          ]
+        },
+        {
+          "step": 4,
+          "title": "Bulk Corporate Orders on TIRTHA",
+          "duration": "Days 11–14",
+          "summary": "List your bag specs and monthly capacity in TIRTHA to win 500+ unit corporate conference and retail tote orders.",
+          "checklist": [
+            "Upload crisp studio photo on white plinth",
+            "Highlight plastic-free ESG carbon offset",
+            "Join Jute & Textile Bag Guilds"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "SCPwD — Tailoring & Jute Bag Making for Deaf Learners",
+          "provider": "Skill Council for Persons with Disability (Govt. of India)",
+          "format": "Deaf & PwD Exclusive • ISL",
+          "url": "https://scpwd.in/",
+          "access_steps": [
+            "Click 'Open Resource' to visit the SCPwD portal.",
+            "Go to 'Training' → 'Qualification Packs' and select 'Apparel / Tailoring'.",
+            "Find a nearby PwD-accessible tailoring & bag-making center.",
+            "Enroll using your UDID / disability certificate and Aadhaar."
+          ]
+        },
+        {
+          "title": "NIOS — Cutting, Tailoring & Dressmaking (ISL Supported)",
+          "provider": "National Institute of Open Schooling (Govt. of India)",
+          "format": "ISL & Visual Self-Paced",
+          "url": "https://www.nios.ac.in/",
+          "access_steps": [
+            "Click 'Open Resource' to open the official NIOS website.",
+            "Navigate to 'Vocational Education' → 'Cutting & Tailoring'.",
+            "Download step-by-step pattern-cutting & stitching PDF guides.",
+            "Access NIOS ISL video lessons or enroll at a local study center."
+          ]
+        },
+        {
+          "title": "Jute Tote Bag Cutting & Stitching — Captioned (CC)",
+          "provider": "YouTube (Subtitles / CC Filtered)",
+          "format": "Captioned / Visual-Only",
+          "url": "https://www.youtube.com/results?search_query=jute+tote+bag+cutting+and+stitching+tutorial&sp=EgIoAQ%253D%253D",
+          "access_steps": [
+            "Click 'Open Resource' (pre-filtered for Subtitles / Closed Captions).",
+            "Choose a jute tote bag cutting & sewing tutorial.",
+            "Turn on 'CC' captions to see exact fabric measurements (cm/inches).",
+            "Follow the visual panel cutting, gusset pinning, and handle box-stitching steps."
+          ]
+        }
+      ]
+    }
+  ],
+  "government_schemes": [
+    {
+      "id": "adip",
+      "name": "ADIP Scheme (Assistive Devices & Digital Hearing Aids)",
+      "ministry": "Ministry of Social Justice & Empowerment (DEPwD)",
+      "category": "Assistive Devices",
+      "eligibility": "Indian citizens with ≥40% hearing impairment (valid UDID/disability certificate) and monthly family income within scheme limits.",
+      "benefits": "Free or subsidized digital programmable hearing aids, BTE/pocket hearing aids, and assistive communication devices.",
+      "documents": ["UDID Card / Disability Certificate", "Aadhaar Card", "Income Certificate"],
+      "portal_url": "https://adip.depwd.gov.in/",
+      "portal_label": "Apply on ADIP Portal",
+      "access_steps": [
+        "Open the ADIP portal and click 'Beneficiary Registration / Apply Online'.",
+        "Enter your UDID number, Aadhaar details, and income certificate info.",
+        "Select your nearest ALIMCO / Implementing Agency camp for audiometry check.",
+        "Collect your digital hearing aid at the camp after verification."
+      ]
+    },
+    {
+      "id": "udid",
+      "name": "UDID (Unique Disability ID) Card for Hearing Impairment",
+      "ministry": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+      "category": "Identity & Market Support",
+      "eligibility": "Any Indian citizen with hearing impairment or deafness (all age groups).",
+      "benefits": "Single national digital ID card that unlocks priority access to central/state PwD schemes, concessional loans, toolkits, and artisan subsidies.",
+      "documents": ["Aadhaar Card", "Passport Photo", "Audiometry / Medical Assessment Report"],
+      "portal_url": "https://www.swavlambancard.gov.in/",
+      "portal_label": "Apply for UDID Card",
+      "access_steps": [
+        "Open the Swavlamban (UDID) portal and click 'Apply for Disability Certificate & UDID Card'.",
+        "Fill personal details, select 'Hearing Impairment', and upload Aadhaar + photo.",
+        "Book/attend the medical assessment at your designated District Hospital.",
+        "Download your digital UDID card directly from the portal once approved."
+      ]
+    },
+    {
+      "id": "nhfdc",
+      "name": "NHFDC / NDFDC — Divyangjan Swavalamban Yojana",
+      "ministry": "National Divyangjan Finance & Development Corporation",
+      "category": "Loans & Credit",
+      "eligibility": "Indian citizens with ≥40% hearing disability, aged 18+, starting or expanding a craft, handloom, or micro-enterprise.",
+      "benefits": "Concessional low-interest loans (up to ₹50 Lakh for enterprises; lower rates for small artisan workshops) for tools, raw materials, and machinery.",
+      "documents": ["UDID Card", "Aadhaar & Address Proof", "Craft Business Plan / Cost Estimate"],
+      "portal_url": "https://depwd.gov.in/",
+      "portal_label": "View DEPwD / NDFDC Schemes",
+      "access_steps": [
+        "Open the DEPwD portal and go to 'Schemes' → 'NDFDC (formerly NHFDC) Loan Schemes'.",
+        "Review the Divyangjan Swavalamban Yojana interest rates & loan limits.",
+        "Prepare your craft workshop cost estimate and UDID + Aadhaar copies.",
+        "Apply online or via your State Channelizing Agency (SCA) / partner bank."
+      ]
+    },
+    {
+      "id": "scpwd_islrtc",
+      "name": "SCPwD & ISLRTC — Sign-Language Skill Training",
+      "ministry": "Skill Council for Persons with Disability & ISLRTC",
+      "category": "Skill Training",
+      "eligibility": "Deaf & hard-of-hearing youth and adults seeking certified vocational & craft training.",
+      "benefits": "Free NSQF-certified craft, tailoring, and digital entrepreneurship training with Indian Sign Language (ISL) interpreters and visual learning materials.",
+      "documents": ["UDID / Disability Certificate", "Aadhaar Card", "Basic Education Proof (if applicable)"],
+      "portal_url": "https://scpwd.in/",
+      "portal_label": "Explore SCPwD Courses",
+      "access_steps": [
+        "Open the SCPwD portal and click 'Training' → 'Find Training Centre'.",
+        "Select your State, District, and preferred craft/tailoring job role.",
+        "Contact or visit the listed PwD-inclusive center with your UDID & Aadhaar.",
+        "Complete training with ISL/visual support and earn your NSQF certificate."
+      ]
+    },
+    {
+      "id": "ddrs",
+      "name": "Deendayal Disabled Rehabilitation Scheme (DDRS)",
+      "ministry": "Ministry of Social Justice & Empowerment (DEPwD)",
+      "category": "Skill Training",
+      "eligibility": "Deaf & hard-of-hearing individuals enrolling through registered NGOs and vocational rehabilitation centers.",
+      "benefits": "Support for vocational training, community-based rehabilitation, and early-to-adult skill empowerment.",
+      "documents": ["UDID / Medical Certificate", "Aadhaar Card"],
+      "portal_url": "https://depwd.gov.in/",
+      "portal_label": "View DEPwD Schemes",
+      "access_steps": [
+        "Open the DEPwD portal and click 'Schemes' → 'DDRS (Deendayal Disabled Rehabilitation Scheme)'.",
+        "Check the directory of recognized NGOs / Vocational Rehabilitation Centres in your district.",
+        "Visit the center with your UDID card and Aadhaar to enroll in craft/vocational programs."
+      ]
+    },
+    {
+      "id": "pm_daksh_pwd",
+      "name": "DEPwD National Action Plan (NAP) — Skill Training for PwD",
+      "ministry": "Department of Empowerment of Persons with Disabilities (DEPwD)",
+      "category": "Skill Training",
+      "eligibility": "Deaf & hard-of-hearing citizens aged 15–59 with valid UDID / ≥40% hearing disability.",
+      "benefits": "100% free government-sponsored vocational & handicraft training through empaneled PwD training partners with placement/self-employment support.",
+      "documents": ["UDID Card", "Aadhaar Card", "Bank Passbook"],
+      "portal_url": "https://depwd.gov.in/",
+      "portal_label": "Open DEPwD NAP Portal",
+      "access_steps": [
+        "Open the DEPwD portal and go to 'Schemes' → 'Skill Development (NAP for PwDs)'.",
+        "Check the list of Empaneled Training Partners (ETPs) in your State.",
+        "Apply via the PM-DAKSH / DEPwD portal using your UDID & Aadhaar.",
+        "Attend free ISL/visual craft classes and receive tool/placement support."
+      ]
+    }
+  ]
+}
