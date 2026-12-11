@@ -177,3 +177,32 @@ def test_image_enhance_file_validation_rejects_non_image():
         files={"file": ("not_an_image.txt", b"hello world", "text/plain")},
     )
     assert response.status_code == 400
+
+
+def test_pricing_edge_cases_zero_decimal_large_and_explanation():
+    """Verify pricing rejects zero/negative material/labor with 422 and computes decimal/large inputs consistently."""
+    invalid_cases = [
+        {"category": "Basket", "material": "Bamboo", "material_cost": 0.0, "labor_hours": 0.0, "overhead_cost": 0.0},
+        {"category": "Basket", "material": "Bamboo", "material_cost": -50.0, "labor_hours": 5.0, "overhead_cost": 0.0},
+    ]
+    for bad in invalid_cases:
+        assert client.post("/api/v1/pricing/recommend", json=bad).status_code == 422
+
+    valid_cases = [
+        {"category": "Basket", "material": "Bamboo", "material_cost": 123.45, "labor_hours": 7.5, "overhead_cost": 19.99},
+        {"category": "Saree", "material": "Silk", "material_cost": 50000.0, "labor_hours": 200.0, "overhead_cost": 1500.0},
+    ]
+    for payload in valid_cases:
+        res = client.post("/api/v1/pricing/recommend", json=payload)
+        assert res.status_code == 200
+        d = res.json()
+        cb = d["cost_breakdown"]
+        rec = d["recommended_price"]
+        total_cost = cb["total_cost"]
+        profit = cb["profit_margin_at_recommended"]
+        assert round(rec - total_cost, 2) == round(profit, 2)
+        if rec > 0:
+            assert cb["profit_margin_percentage"] == round((profit / rec) * 100, 1)
+        if total_cost > 0:
+            assert cb["markup_percentage"] == round((profit / total_cost) * 100, 1)
+        assert f"{round(rec)}" in d["explanations"]["en"] or f"₹{round(rec):,}" in d["explanations"]["en"]

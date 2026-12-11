@@ -45,3 +45,32 @@ def test_chat_copilot_with_tts_speech():
     data = response.json()
     assert data["audio_base64"] is not None
     assert data["audio_base64"].startswith("data:audio/")
+
+
+def test_chat_copilot_hearassist_deaf_schemes():
+    """Verify chatbot uses HearAssist Hub data when asked about deaf/hearing-impaired schemes."""
+    response = client.post("/api/v1/chat", json={
+        "messages": [
+            {"role": "user", "content": "What government schemes exist for deaf artisans in HearAssist?"}
+        ],
+        "language": "en",
+        "synthesize_speech": False
+    })
+    assert response.status_code == 200
+    reply = response.json()["reply"]
+    assert any(term in reply for term in ["UDID", "ADIP", "NHFDC", "NDFDC", "SCPwD", "ISLRTC"])
+
+
+def test_chat_copilot_hearassist_context_mode():
+    """Verify chatbot prioritizes HearAssist Hub pathways & schemes when context='hearassist'."""
+    response = client.post("/api/v1/chat", json={
+        "messages": [
+            {"role": "user", "content": "Which government schemes and craft learning resources can help me?"}
+        ],
+        "language": "en",
+        "synthesize_speech": False,
+        "context": "hearassist"
+    })
+    assert response.status_code == 200
+    reply = response.json()["reply"]
+    assert any(term in reply for term in ["UDID", "ADIP", "NHFDC", "NDFDC", "SCPwD", "ISLRTC"])

@@ -353,30 +353,34 @@ def enhance_product_image_pil(
     prod_x = (canvas_size - prod_w) // 2
     prod_y = (canvas_size - prod_h) // 2
 
-    # 8. Pure White Studio Canvas
-    canvas = Image.new("RGBA", (canvas_size, canvas_size), (255, 255, 255, 255))
+    # 8. Transparent RGBA Studio Canvas (preserves genuine alpha channel for PNG download)
+    canvas = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
 
-    # 9. Grounding Shadow under product base
+    # 9. Subtle grounding shadow under product base
     if apply_shadow:
         shadow = generate_contact_shadow(canvas_size, prod_x, prod_y, prod_w, prod_h)
         canvas = Image.alpha_composite(canvas, shadow)
 
-    # 10. Paste Product onto Canvas
+    # 10. Composite Product onto Transparent Canvas
+    if cropped_product.mode != "RGBA":
+        cropped_product = cropped_product.convert("RGBA")
     canvas.paste(cropped_product, (prod_x, prod_y), cropped_product)
-    final_image = canvas.convert("RGB")
 
-    # 11. Final fine-tuned adjustments
+    # 11. Final fine-tuned adjustments on RGB channels while preserving Alpha channel
+    r, g, b, a = canvas.split()
+    rgb_img = Image.merge("RGB", (r, g, b))
+
     if brightness != 1.0:
-        enhancer = ImageEnhance.Brightness(final_image)
-        final_image = enhancer.enhance(brightness)
+        rgb_img = ImageEnhance.Brightness(rgb_img).enhance(brightness)
 
     if contrast != 1.0:
-        enhancer = ImageEnhance.Contrast(final_image)
-        final_image = enhancer.enhance(contrast)
+        rgb_img = ImageEnhance.Contrast(rgb_img).enhance(contrast)
 
     if sharpness != 1.0:
-        enhancer = ImageEnhance.Sharpness(final_image)
-        final_image = enhancer.enhance(sharpness)
+        rgb_img = ImageEnhance.Sharpness(rgb_img).enhance(sharpness)
+
+    final_r, final_g, final_b = rgb_img.split()
+    final_image = Image.merge("RGBA", (final_r, final_g, final_b, a))
 
     return final_image, bg_removed
 
@@ -425,23 +429,21 @@ def process_image_base64(
         if local_path.exists():
             img = Image.open(local_path)
 
-    # 3. Handle Base64 Data URL or raw base64 string
+    # 3. Handle Base64 Data URL or raw base64 string (never silently substitute sample image)
     if img is None:
-        clean_b64 = image_base64
+        if not isinstance(image_base64, str) or not image_base64.strip():
+            raise ValueError("Empty image input provided.")
+        clean_b64 = image_base64.strip()
         if "," in clean_b64:
-            clean_b64 = clean_b64.split(",")[1]
-        
+            clean_b64 = clean_b64.split(",", 1)[1]
+
         try:
-            raw_bytes = base64.b64decode(clean_b64)
+            raw_bytes = base64.b64decode(clean_b64, validate=True)
             img = Image.open(io.BytesIO(raw_bytes))
+            img.load()
         except Exception as e:
-            logger.warning(f"Base64 image decode note: {e}")
-            # Fallback to default local sample image
-            sample_file = Path(__file__).resolve().parent.parent / "static" / "images" / "basket.jpg"
-            if sample_file.exists():
-                img = Image.open(sample_file)
-            else:
-                img = Image.new("RGB", (600, 600), color=(180, 120, 70))
+            logger.warning(f"Invalid or corrupt base64 image input: {e}")
+            raise ValueError("Invalid or corrupt image data. Please upload a valid JPEG, PNG, or WEBP image.")
 
     orig_dims = [img.width, img.height]
 
@@ -455,14 +457,21 @@ def process_image_base64(
     )
 
     out_buffer = io.BytesIO()
-    enhanced_img.save(out_buffer, format="JPEG", quality=92)
+    enhanced_img.save(out_buffer, format="PNG")
     out_b64 = base64.b64encode(out_buffer.getvalue()).decode("utf-8")
-    
-    # 1. Try Groq Ultra-Fast LPU Vision on the background-removed studio image
+
+    # 1. Try Groq Ultra-Fast LPU Vision on a white-composited preview for best OCR/vision recognition
     vision_meta = None
     try:
         from app.services.groq_service import analyze_craft_image_with_groq
-        vision_input = f"data:image/jpeg;base64,{out_b64}" if bg_removed else image_base64
+        if bg_removed:
+            white_bg = Image.new("RGBA", enhanced_img.size, (255, 255, 255, 255))
+            white_comp = Image.alpha_composite(white_bg, enhanced_img).convert("RGB")
+            v_buf = io.BytesIO()
+            white_comp.save(v_buf, format="JPEG", quality=88)
+            vision_input = f"data:image/jpeg;base64,{base64.b64encode(v_buf.getvalue()).decode('utf-8')}"
+        else:
+            vision_input = image_base64
         vision_meta = analyze_craft_image_with_groq(vision_input)
         if vision_meta:
             logger.info("Product image analyzed via Groq LPU Vision (qwen3.8-27b).")
@@ -473,7 +482,7 @@ def process_image_base64(
     if not vision_meta:
         vision_meta = analyze_craft_image_visuals(img)
 
-    return f"data:image/jpeg;base64,{out_b64}", orig_dims, [canvas_size, canvas_size], bg_removed, vision_meta
+    return f"data:image/png;base64,{out_b64}", orig_dims, [canvas_size, canvas_size], bg_removed, vision_meta
 
 
 def analyze_craft_image_visuals(image: Image.Image) -> Dict[str, Any]:

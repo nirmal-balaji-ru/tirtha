@@ -71,11 +71,13 @@ app = FastAPI(
 )
 
 
-# Enable CORS
+# Enable CORS (restrict credentials when wildcard origins are used)
+_allowed_origins_env = os.getenv("ALLOWED_ORIGINS", "").strip()
+_cors_origins = [o.strip() for o in _allowed_origins_env.split(",") if o.strip()] if _allowed_origins_env else ["*"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=_cors_origins,
+    allow_credentials=bool(_allowed_origins_env),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -367,17 +369,22 @@ def enhance_image_endpoint(request: ImageEnhanceRequest):
             carbon_offset_kg=vision_meta.get("carbon_offset_kg"),
             vision_engine=vision_meta.get("vision_engine", "Local MobileNetV3 + Colorimetry")
         )
+    except ValueError as ve:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(ve)
+        )
     except Exception as e:
         logger.exception("Image enhancement failed.")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Image enhancement error: {str(e)}"
+            detail="Image enhancement failed. Please try a different image."
         )
 
 
 @app.post("/api/v1/image/enhance-file", summary="Enhance uploaded image file")
 async def enhance_image_upload(file: UploadFile = File(...)):
-    """Uploads and enhances raw image file, returning direct image stream."""
+    """Uploads and enhances raw image file, returning a transparent PNG image stream."""
     try:
         if not file.content_type or not file.content_type.startswith("image/"):
             raise HTTPException(status_code=400, detail="Only image files (JPEG, PNG, WEBP) are supported.")
@@ -388,17 +395,20 @@ async def enhance_image_upload(file: UploadFile = File(...)):
         if len(contents) > 10 * 1024 * 1024:
             raise HTTPException(status_code=400, detail="Image file exceeds 10MB limit.")
         img = Image.open(io.BytesIO(contents))
+        img.load()
         enhanced_img, _ = enhance_product_image_pil(img)
         
         buf = io.BytesIO()
-        enhanced_img.save(buf, format="JPEG", quality=95)
+        enhanced_img.save(buf, format="PNG")
         buf.seek(0)
         
         from fastapi.responses import StreamingResponse
-        return StreamingResponse(buf, media_type="image/jpeg")
+        return StreamingResponse(buf, media_type="image/png")
+    except HTTPException:
+        raise
     except Exception as e:
         logger.exception("File enhancement failed.")
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(status_code=400, detail="Invalid or corrupt image file.")
 
 
 # ============================================================================
@@ -614,7 +624,11 @@ def chat_endpoint(request: ChatRequest):
     """
     try:
         messages_dict = [{"role": m.role, "content": m.content} for m in request.messages]
-        chat_result = chat_with_groq(messages=messages_dict, language=request.language or "en")
+        chat_result = chat_with_groq(
+            messages=messages_dict,
+            language=request.language or "en",
+            context=request.context
+        )
         
         reply_text = chat_result.get("reply", "")
         suggested_actions = chat_result.get("suggested_actions", [])

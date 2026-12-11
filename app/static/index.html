@@ -1040,6 +1040,17 @@
             transition: var(--transition-fast);
         }
 
+        .studio-canvas-view.transparent-checker {
+            background-color: #FFFFFF;
+            background-image:
+                linear-gradient(45deg, #F0EFEA 25%, transparent 25%),
+                linear-gradient(-45deg, #F0EFEA 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #F0EFEA 75%),
+                linear-gradient(-45deg, transparent 75%, #F0EFEA 75%);
+            background-size: 16px 16px;
+            background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+        }
+
         .studio-canvas-view.drag-over {
             border: 2.5px dashed var(--primary) !important;
             background: #FFF4EE !important;
@@ -2769,8 +2780,11 @@
                             <div class="studio-unit-header" style="color: var(--primary);">
                                 <span class="material-icons-round" style="font-size: 14px;">auto_fix_high</span> 1080×1080 STUDIO CANVAS
                             </div>
-                            <div class="studio-canvas-view">
+                            <div class="studio-canvas-view transparent-checker">
                                 <img id="photoEnhancedView" src="/static/images/basket_enhanced.jpg" alt="Enhanced Product">
+                            </div>
+                            <div id="studioStatusBadge" style="font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 0.4rem;">
+                                Ready • Transparent PNG (1080×1080)
                             </div>
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
                                 <button class="btn-brutal-primary" style="width: 100%; padding: 0.45rem 0.6rem; font-size: 0.75rem;" onclick="enhanceProductImageStudio()">
@@ -3080,7 +3094,10 @@
         <!-- TAB 3: DEMAND PULSE                                               -->
         <!-- ================================================================ -->
         <section id="tab-demand-pulse" class="view-section">
-            
+            <div style="background: #FAF8F5; border: 1.5px solid var(--ink); border-radius: var(--radius-sm); padding: 0.55rem 0.85rem; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                <span><strong>DATA SOURCE:</strong> Historical Benchmark Baseline + Live Buyer Inquiries</span>
+                <span class="pill-tag gold" style="font-size: 0.62rem;">Benchmark + Live Blend</span>
+            </div>
             <div class="grid-3">
                 <div class="demand-stat-tile">
                     <div class="demand-icon-badge orange">
@@ -4540,7 +4557,12 @@
 
         async function enhanceProductImageStudio(base64Data) {
             const src = base64Data || document.getElementById("photoRawView").src;
-            triggerToast("AI Studio: Framing 1080x1080 pure white canvas & extracting visual facts...");
+            const statusBadge = document.getElementById("studioStatusBadge");
+            if (statusBadge) {
+                statusBadge.style.color = "#B75E09";
+                statusBadge.innerText = "⏳ Removing background (U²-Net) & generating transparent PNG...";
+            }
+            triggerToast("AI Studio: Removing background & generating 1080×1080 transparent PNG...");
 
             try {
                 const res = await fetch("/api/v1/image/enhance", {
@@ -4552,6 +4574,12 @@
                 if (res.ok) {
                     const data = await res.json();
                     document.getElementById("photoEnhancedView").src = data.enhanced_image_base64;
+                    if (statusBadge) {
+                        statusBadge.style.color = "#008744";
+                        statusBadge.innerText = data.background_removed
+                            ? "✓ Transparent 1080×1080 PNG Ready (Alpha Channel)"
+                            : "✓ Enhanced 1080×1080 PNG Ready";
+                    }
 
                     // Auto-Populate Product Fact Ledger from Photo AI
                     if (data.detected_category) document.getElementById("entityCategoryVal").innerText = data.detected_category;
@@ -4588,10 +4616,22 @@
                     recalculatePricing();
 
                     triggerToast(`✓ AI Vision: Auto-detected ${data.detected_category} (${data.detected_material}) from photo!`);
+                } else {
+                    const errBody = await res.json().catch(() => ({}));
+                    const errMsg = errBody.detail || `HTTP ${res.status}`;
+                    if (statusBadge) {
+                        statusBadge.style.color = "#C0392B";
+                        statusBadge.innerText = `✗ Enhancement failed: ${errMsg}`;
+                    }
+                    triggerToast(`⚠️ Image Studio error: ${errMsg}`);
                 }
             } catch (err) {
                 console.error(err);
-                triggerToast("Photo analysis complete.");
+                if (statusBadge) {
+                    statusBadge.style.color = "#C0392B";
+                    statusBadge.innerText = "✗ Network or processing error";
+                }
+                triggerToast("⚠️ Failed to process image. Please try another photo.");
             }
         }
 
@@ -5733,6 +5773,10 @@
 
             const langSelect = document.getElementById("chatLangSelector");
             const lang = langSelect ? langSelect.value : "en";
+            const isHearAssistContext =
+                (typeof _isHearAssistDeepLink !== "undefined" && _isHearAssistDeepLink) ||
+                document.getElementById("tab-hearassist-hub")?.classList.contains("active") ||
+                localStorage.getItem("tirtha_user_role") === "deaf_artisan";
 
             try {
                 const res = await fetch("/api/v1/chat", {
@@ -5741,7 +5785,8 @@
                     body: JSON.stringify({
                         messages: chatHistory,
                         language: lang,
-                        synthesize_speech: false
+                        synthesize_speech: false,
+                        context: isHearAssistContext ? "hearassist" : null
                     })
                 });
 

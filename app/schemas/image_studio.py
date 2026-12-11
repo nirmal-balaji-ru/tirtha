@@ -11,15 +11,15 @@ class ImageEnhanceRequest(BaseModel):
 
 class ImageEnhanceResponse(BaseModel):
     success: bool = Field(True, description="Whether enhancement succeeded")
-    enhanced_image_base64: str = Field(..., description="Base64 encoded enhanced JPEG image")
+    enhanced_image_base64: str = Field(..., description="Base64 encoded enhanced transparent PNG image")
     original_dimensions: list[int] = Field(..., description="Original [width, height]")
     canvas_dimensions: list[int] = Field([1080, 1080], description="Standardized canvas dimensions")
     background_removed: bool = Field(True, description="Whether AI background removal was applied")
     enhancements_applied: list[str] = Field(
         default_factory=lambda: [
-            "AI Background Removal",
+            "AI Background Removal (Transparent Alpha)",
             "Auto-Framing & Centering",
-            "Studio 1080x1080 White Canvas",
+            "Transparent 1080x1080 PNG Studio Canvas",
             "Lighting & Contrast Balancing",
             "Edge Sharpness Tuning",
             "Computer Vision Entity & SEO Extraction"

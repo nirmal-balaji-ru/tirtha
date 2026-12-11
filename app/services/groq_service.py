@@ -315,22 +315,90 @@ Generate a JSON object with these EXACT keys:
     return None
 
 
+def _load_hearassist_knowledge() -> Dict[str, Any]:
+    """Loads HearAssist Empowerment Hub pathways and deaf/PwD government schemes from JSON."""
+    data_path = Path(__file__).resolve().parents[1] / "data" / "hearassist_empowerment.json"
+    if not data_path.exists():
+        return {"craft_pathways": [], "government_schemes": []}
+    try:
+        with open(data_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as e:
+        logger.warning(f"Failed to load hearassist_empowerment.json: {e}")
+        return {"craft_pathways": [], "government_schemes": []}
+
+
+def _format_hearassist_context(data: Dict[str, Any]) -> str:
+    """Formats HearAssist pathways and deaf-specific government schemes for the LLM system prompt."""
+    pathways = data.get("craft_pathways", [])
+    schemes = data.get("government_schemes", [])
+    lines = [
+        "HEARASSIST EMPOWERMENT HUB (FOR DEAF & HARD-OF-HEARING ARTISANS — ZERO MANDATORY AUDIO):",
+        "Deaf artisans on TIRTHA sell using 100% Text & Photo Mode in Artisan Studio (no voice input required).",
+        "",
+        "Guided Skill Pathways (5 Craft Categories with ISL / Captioned Resources):"
+    ]
+    for p in pathways:
+        res_titles = "; ".join(f"{r.get('title')} ({r.get('format')}: {r.get('url')})" for r in p.get("resources", []))
+        lines.append(
+            f"- {p.get('title')} (ID: {p.get('id')}): Learn time {p.get('time_to_learn')}, "
+            f"Starter Kit {p.get('starter_kit_cost')}, Avg Market Price {p.get('avg_market_price')}. "
+            f"Resources: {res_titles}"
+        )
+    lines.append("")
+    lines.append("Deaf & Hard-of-Hearing Government Empowerment Schemes (PRIORITY for deaf/PwD/HearAssist users):")
+    for s in schemes:
+        lines.append(
+            f"- {s.get('name')} [{s.get('category')}] ({s.get('ministry')}): "
+            f"Eligibility: {s.get('eligibility')} | Benefits: {s.get('benefits')} | "
+            f"Docs: {', '.join(s.get('documents', []))} | Portal: {s.get('portal_url')}"
+        )
+    return "\n".join(lines)
+
+
 def chat_with_groq(
     messages: List[Dict[str, str]],
-    language: str = "en"
+    language: str = "en",
+    context: Optional[str] = None
 ) -> Dict[str, Any]:
     """
     Conversational Copilot powered by Groq 7-key pool.
-    Acts as the TIRTHA AI Virtual Business Manager for Indian Artisans and Weavers.
+    Acts as the TIRTHA AI Virtual Business Manager for Indian Artisans, Weavers, and Deaf Artisans (HearAssist).
     """
-    system_prompt = """You are "TIRTHA AI Advisor", the dedicated AI Virtual Business Manager and Copilot built specifically for Indian artisans, weavers, and rural micro-entrepreneurs.
+    hearassist_data = _load_hearassist_knowledge()
+    hearassist_context_block = _format_hearassist_context(hearassist_data)
+
+    is_hearassist_context = (context or "").strip().lower() == "hearassist"
+    last_msg_raw = messages[-1].get("content", "") if messages else ""
+    last_msg = last_msg_raw.lower()
+    hearassist_keywords = (
+        "deaf", "hearassist", "hear assist", "hearing", "disability", "disabled",
+        "pwd", "divyang", "udid", "adip", "nhfdc", "ndfdc", "isl", "sign language",
+        "scpwd", "islrtc", "ddrs", "nap", "nios", "captioned", "binaural", "mute"
+    )
+    mentions_hearassist = is_hearassist_context or any(k in last_msg for k in hearassist_keywords)
+
+    priority_rule = (
+        "\nACTIVE USER CONTEXT: The user is in HearAssist / Deaf Artisan mode or is asking about deaf/PwD support. "
+        "PRIORITIZE the HearAssist Empowerment Hub schemes (UDID Card, ADIP Scheme, NHFDC/NDFDC Divyangjan Swavalamban Yojana, "
+        "SCPwD & ISLRTC Sign-Language Training, DDRS, DEPwD NAP) and deaf-accessible ISL/captioned craft pathways + Text & Photo selling mode. "
+        "Do NOT default only to general schemes like PM Vishwakarma without first covering the specific deaf/PwD schemes above.\n"
+        if mentions_hearassist else ""
+    )
+
+    system_prompt = f"""You are "TIRTHA AI Advisor", the dedicated AI Virtual Business Manager and Copilot built specifically for Indian artisans, weavers, deaf/hard-of-hearing artisans (HearAssist), and rural micro-entrepreneurs.
 Your purpose:
-1. Provide empowering, practical, and empathetic business guidance for artisans (potters, weavers, toy makers, metalworkers, bamboo artisans).
+1. Provide empowering, practical, and empathetic business guidance for artisans (potters, weavers, toy makers, metalworkers, bamboo artisans, jute bag makers).
 2. Advise on Fair Pricing: Explain the cost-plus living wage formula (Raw Material Cost + (Labor Hours * Daily Living Wage / 8) + Craftsmanship Markup + Platform Margin).
 3. Advise on E-Commerce & Market Linkage: Guide artisans on selling year-round on ONDC (Open Network for Digital Commerce), GeM (Government e-Marketplace), Etsy, and Amazon Karigar.
 4. Advise on Collaborative Guild Capacity: Explain how artisans can pool workshop capacity together to fulfill large corporate orders (e.g. 500+ units).
-5. Government Schemes: Explain schemes like PM Vishwakarma (toolkits, collateral-free credit, skill training), Mudra Loans, and Shilp Guru / National Awards.
+5. Government Schemes:
+   - For deaf, hard-of-hearing, or PwD artisans (HearAssist Hub): Always prioritize and explain the 6 dedicated deaf/PwD schemes (ADIP, UDID, NHFDC/NDFDC, SCPwD & ISLRTC, DDRS, DEPwD NAP) and ISL/captioned skill pathways from the HearAssist Hub dataset below.
+   - For general artisans: Explain PM Vishwakarma (toolkits, collateral-free credit, skill training), Mudra Loans, and Shilp Guru / National Awards.
 6. Language: If the user asks in Hindi, Telugu, Tamil, Kannada, Malayalam, or Gujarati, reply warmly in their language. If in English, reply in clear, supportive English.
+
+{priority_rule}
+{hearassist_context_block}
 
 Format your response as a JSON object with:
 - "reply": Markdown formatted helpful, encouraging response (concise, 2-4 paragraphs max).
@@ -355,11 +423,19 @@ Format your response as a JSON object with:
             content = resp_json["choices"][0]["message"]["content"]
             data = json.loads(content)
             reply = data.get("reply") or content
-            actions = data.get("suggested_actions") or [
-                "How is my fair price calculated?",
-                "Explain PM Vishwakarma benefits",
-                "How do I join a capacity guild?"
-            ]
+            actions = data.get("suggested_actions") or (
+                [
+                    "How do I apply for a UDID Card?",
+                    "Explain NHFDC / NDFDC artisan loans",
+                    "Show deaf-accessible ISL craft pathways"
+                ]
+                if mentions_hearassist
+                else [
+                    "How is my fair price calculated?",
+                    "Explain PM Vishwakarma benefits",
+                    "How do I join a capacity guild?"
+                ]
+            )
             return {
                 "reply": reply,
                 "suggested_actions": actions,
@@ -369,13 +445,30 @@ Format your response as a JSON object with:
             logger.warning(f"Error parsing Groq chat JSON: {e}")
 
     # Fallback smart local advisor response
-    last_msg = messages[-1].get("content", "").lower() if messages else ""
-    if "price" in last_msg or "मूल्य" in last_msg or "ధర" in last_msg:
+    if mentions_hearassist:
+        schemes = hearassist_data.get("government_schemes", [])
+        scheme_lines = "\n".join(
+            f"- **{s['name']}**: {s['benefits']} ([Portal]({s['portal_url']}))"
+            for s in schemes[:6]
+        )
+        reply = (
+            "### 🤟 HearAssist Empowerment Hub — Schemes & ISL Pathways for Deaf Artisans\n\n"
+            "TIRTHA's **HearAssist Hub** supports deaf & hard-of-hearing artisans with **100% Text & Photo selling** (no audio required), "
+            "ISL/captioned learning pathways across **5 crafts** (Bamboo Basketry, Handloom Sarees, Clay Pottery, Channapatna Toys, Jute Bags via SCPwD, ISLRTC & NIOS), "
+            "and dedicated government schemes:\n\n"
+            f"{scheme_lines}"
+        )
+        actions = [
+            "How do I apply for a UDID Card?",
+            "Explain ADIP hearing aid scheme",
+            "How to learn Bamboo Basketry with ISL?"
+        ]
+    elif "price" in last_msg or "मूल्य" in last_msg or "ధర" in last_msg:
         reply = (
             "### ⚖️ Fair Pricing Calculation in TIRTHA\n\n"
             "TIRTHA guarantees that artisans are never underpaid by using our **Living Wage Floor Formula**:\n\n"
             "- **Floor Price**: Raw Material Cost + (Labor Hours / 8 × Daily Living Wage of ₹500)\n"
-            "- **Recommended Price**: Adds a 31% profit margin to support reinvestment in raw materials.\n"
+            "- **Recommended Price**: Adds a fair living-wage profit margin & markup to support reinvestment.\n"
             "- **Ceiling Price**: Reflects premium boutique and export retail rates on Etsy and Amazon Karigar."
         )
         actions = ["How does ONDC direct sales work?", "What is PM Vishwakarma scheme?", "Can I pool capacity with neighbors?"]
@@ -386,22 +479,23 @@ Format your response as a JSON object with:
             "1. **Recognition**: PM Vishwakarma Certificate and ID Card.\n"
             "2. **Skill Upgradation**: 5-7 days basic training with ₹500/day stipend.\n"
             "3. **Toolkit Incentive**: ₹15,000 grant for modern artisan equipment.\n"
-            "4. **Collateral-Free Credit**: Up to ₹3 Lakhs at a concessional interest rate of 5%."
+            "4. **Collateral-Free Credit**: Up to ₹3 Lakhs at a concessional interest rate of 5%.\n\n"
+            "*(Looking for deaf & hard-of-hearing PwD schemes like UDID, ADIP, NHFDC, or SCPwD/ISLRTC? Ask me about HearAssist schemes!)*"
         )
-        actions = ["How to register for PM Vishwakarma?", "How does TIRTHA connect to GeM?", "Calculate my fair selling price"]
+        actions = ["Show HearAssist schemes for deaf artisans", "How to register for PM Vishwakarma?", "Calculate my fair selling price"]
     else:
         reply = (
             "### 🙏 Namaste! I am your TIRTHA AI Business Advisor.\n\n"
             "I can help you with:\n"
             "- **Fair Pricing**: Guaranteeing ethical living wages for your labor.\n"
-            "- **Cataloging**: Generating bilingual English & Hindi descriptions from voice and photos.\n"
-            "- **Bulk Orders**: Pooling workshop capacity with fellow artisans to fulfill 500+ unit orders.\n"
-            "- **Market Linkage**: Direct listing on ONDC, GeM, and wholesale B2B buyers."
+            "- **HearAssist Hub**: ISL/captioned craft pathways and UDID, ADIP, NHFDC, SCPwD/ISLRTC schemes for deaf artisans.\n"
+            "- **Cataloging**: Generating bilingual English & Hindi descriptions from voice or text & photos.\n"
+            "- **Bulk Orders**: Pooling workshop capacity with fellow artisans to fulfill 500+ unit orders."
         )
         actions = [
+            "Show HearAssist schemes for deaf artisans",
             "How is fair price calculated?",
             "Explain PM Vishwakarma benefits",
-            "How to fulfill 500-unit bulk orders?",
             "मेरी कलाकृति का सही मूल्य क्या होना चाहिए?"
         ]
 
