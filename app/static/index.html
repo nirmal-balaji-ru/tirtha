@@ -2772,9 +2772,14 @@
                             <div class="studio-canvas-view">
                                 <img id="photoEnhancedView" src="/static/images/basket_enhanced.jpg" alt="Enhanced Product">
                             </div>
-                            <button class="btn-brutal-primary" style="width: 100%; padding: 0.45rem 0.75rem; font-size: 0.75rem;" onclick="enhanceProductImageStudio()">
-                                <span class="material-icons-round" style="font-size: 14px;">auto_fix_high</span> Auto-Enhance Plinth
-                            </button>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                                <button class="btn-brutal-primary" style="width: 100%; padding: 0.45rem 0.6rem; font-size: 0.75rem;" onclick="enhanceProductImageStudio()">
+                                    <span class="material-icons-round" style="font-size: 14px;">auto_fix_high</span> Auto-Enhance
+                                </button>
+                                <button class="btn-brutal-subtle" style="width: 100%; padding: 0.45rem 0.6rem; font-size: 0.75rem;" onclick="downloadEnhancedStudioPhoto()">
+                                    <span class="material-icons-round" style="font-size: 14px;">download</span> Download
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2923,14 +2928,18 @@
                         <span class="step-tag-brutal">STEP 04</span>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem;">
                         <div class="input-block">
-                            <label class="input-label-text">Raw Material Cost (₹)</label>
-                            <input type="number" id="priceMatCostField" value="250" onchange="recalculatePricing()">
+                            <label class="input-label-text">Raw Material (₹)</label>
+                            <input type="number" min="0" id="priceMatCostField" value="250" onchange="recalculatePricing()">
                         </div>
                         <div class="input-block">
                             <label class="input-label-text">Labor Hours</label>
-                            <input type="number" id="priceLaborHrsField" value="24" onchange="recalculatePricing()">
+                            <input type="number" min="0" id="priceLaborHrsField" value="24" onchange="recalculatePricing()">
+                        </div>
+                        <div class="input-block">
+                            <label class="input-label-text">Overhead / Pkg (₹)</label>
+                            <input type="number" min="0" id="priceOverheadCostField" value="0" onchange="recalculatePricing()">
                         </div>
                     </div>
 
@@ -2943,7 +2952,7 @@
                         <div class="price-pod-brutal highlight-rec">
                             <span class="pod-label-text" style="color: var(--primary);">Recommended Price</span>
                             <span class="pod-num-figure" id="recPriceDisplay">₹850</span>
-                            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--primary); font-weight: 700;">★ 31% Profit Margin</span>
+                            <span id="recMarginBadge" style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--primary); font-weight: 700;">★ Fair Margin & Markup</span>
                         </div>
                         <div class="price-pod-brutal">
                             <span class="pod-label-text">Boutique Ceiling</span>
@@ -3177,11 +3186,18 @@
         <!-- ================================================================ -->
         <section id="tab-artisan-archive" class="view-section">
             <div class="card-brutal">
-                <div class="card-head-brutal">
+                <div class="card-head-brutal" style="flex-wrap: wrap; gap: 0.75rem;">
                     <div class="card-heading-brutal">
                         <span class="material-icons-round" style="color: var(--primary);">verified</span> Master Artisan Archive & GI Heritage Registry
                     </div>
                     <span class="pill-tag orange">Verified Indigenous Craftspeople</span>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                    <input type="text" id="artisanSearchInput" placeholder="Search artisans by name, location, or skill..." oninput="filterArtisanArchive()" style="flex: 1; min-width: 220px;">
+                    <select id="artisanCraftFilter" onchange="filterArtisanArchive()" style="min-width: 180px;">
+                        <option value="All">All Craft Skills</option>
+                    </select>
                 </div>
 
                 <div class="grid-3" id="artisanProfilesContainer">
@@ -3718,8 +3734,8 @@
 
             <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem;">
                 <button class="btn-brutal-subtle" onclick="closeCraftPassportModal()">Close</button>
-                <button class="btn-brutal-primary" onclick="triggerToast('✓ Cryptographic Craft Passport Verified on ONDC Ledger!')">
-                    <span class="material-icons-round">verified</span> Verify On-Chain
+                <button class="btn-brutal-primary" onclick="verifyCraftPassportIntegrity()">
+                    <span class="material-icons-round">verified</span> Verify SHA-256 Integrity
                 </button>
             </div>
         </div>
@@ -4449,12 +4465,31 @@
                 triggerToast("⚠️ Please drop an image file (PNG, JPG, JPEG, WEBP)");
                 return;
             }
+            if (file.size > 10 * 1024 * 1024) {
+                triggerToast("⚠️ Image exceeds 10MB limit. Please choose a smaller photo.");
+                return;
+            }
             const reader = new FileReader();
             reader.onload = (event) => {
                 document.getElementById("photoRawView").src = event.target.result;
                 enhanceProductImageStudio(event.target.result);
             };
             reader.readAsDataURL(file);
+        }
+
+        function downloadEnhancedStudioPhoto() {
+            const img = document.getElementById("photoEnhancedView");
+            if (!img || !img.src) {
+                triggerToast("⚠️ No enhanced image available to download");
+                return;
+            }
+            const a = document.createElement("a");
+            a.href = img.src;
+            a.download = `tirtha_studio_enhanced_${Date.now()}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            triggerToast("✓ Enhanced 1080x1080 studio photo downloaded");
         }
 
         function onPhotoPicked(e) {
@@ -4583,8 +4618,9 @@
         /* DYNAMIC FAIR PRICING CALCULATION                              */
         /* ------------------------------------------------------------- */
         async function recalculatePricing() {
-            const matCost = parseFloat(document.getElementById("priceMatCostField").value) || 250;
-            const laborHrs = parseFloat(document.getElementById("priceLaborHrsField").value) || 24;
+            const matCost = Math.max(0, parseFloat(document.getElementById("priceMatCostField").value) || 0);
+            const laborHrs = Math.max(0, parseFloat(document.getElementById("priceLaborHrsField").value) || 0);
+            const overheadCost = Math.max(0, parseFloat(document.getElementById("priceOverheadCostField")?.value) || 0);
             const category = document.getElementById("catCategoryField").value || "Basket";
             const material = document.getElementById("catMaterialField").value || "Bamboo";
             const description = document.getElementById("catDescField").value || "";
@@ -4602,6 +4638,7 @@
                         material: material,
                         material_cost: matCost,
                         labor_hours: laborHrs,
+                        overhead_cost: overheadCost,
                         target_daily_wage: 500.0,
                         craftsmanship_level: "High",
                         description: description,
@@ -4615,6 +4652,12 @@
                     document.getElementById("recPriceDisplay").innerText = `₹${Math.round(data.recommended_price).toLocaleString()}`;
                     document.getElementById("ceilPriceDisplay").innerText = `₹${Math.round(data.ceiling_price).toLocaleString()}`;
                     document.getElementById("pricingRationaleDisplay").innerText = data.explanations.en;
+                    const badge = document.getElementById("recMarginBadge");
+                    if (badge && data.cost_breakdown) {
+                        const marginPct = data.cost_breakdown.profit_margin_percentage ?? 0;
+                        const markupPct = data.cost_breakdown.markup_percentage ?? 0;
+                        badge.innerText = `★ ${marginPct}% Margin (${markupPct}% Markup)`;
+                    }
 
                     if (data.confidence_score) {
                         document.getElementById("mlConfidenceBadge").innerText = `AI Confidence: ${Math.round(data.confidence_score)}%`;
@@ -5002,43 +5045,85 @@
         /* ------------------------------------------------------------- */
         /* ARTISAN PROFILES ARCHIVE                                      */
         /* ------------------------------------------------------------- */
+        let allArtisansCache = [];
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
         async function loadArtisanProfiles() {
+            const grid = document.getElementById("artisanProfilesContainer");
             try {
                 const res = await fetch("/api/v1/artisans");
-                if (res.ok) {
-                    const artisans = await res.json();
-                    const grid = document.getElementById("artisanProfilesContainer");
-                    grid.innerHTML = "";
+                if (!res.ok) throw new Error("Failed to load artisans");
+                allArtisansCache = await res.json();
 
-                    artisans.forEach(a => {
-                        const card = document.createElement("div");
-                        card.className = "card-brutal";
-                        card.innerHTML = `
-                            <div style="display: flex; gap: 0.75rem; align-items: center;">
-                                <img src="${a.avatar_url}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover; border: 2px solid var(--ink);" alt="${a.name}">
-                                <div>
-                                    <h4 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;">${a.name}</h4>
-                                    <div style="font-size: 0.78rem; color: var(--ink-muted);">📍 ${a.location}</div>
-                                    <div style="font-size: 0.72rem; color: #008744; font-weight: 700; font-family: var(--font-mono);">★ ${a.rating} Master Artisan</div>
-                                </div>
-                            </div>
-                            <p style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.5;">
-                                "${a.story}"
-                            </p>
-                            <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
-                                ${a.skills.map(s => `<span class="pill-tag" style="font-size: 0.6rem;">${s}</span>`).join('')}
-                            </div>
-                            <div style="border-top: 1.5px solid var(--ink); padding-top: 0.5rem; display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--ink-muted); font-family: var(--font-mono); font-weight: 700;">
-                                <span>Cap: ${a.monthly_capacity} u/mo</span>
-                                <span>${a.languages.join(', ')}</span>
-                            </div>
-                        `;
-                        grid.appendChild(card);
-                    });
+                const filterSelect = document.getElementById("artisanCraftFilter");
+                if (filterSelect) {
+                    const skillsSet = new Set();
+                    allArtisansCache.forEach(a => (a.skills || []).forEach(s => skillsSet.add(s)));
+                    filterSelect.innerHTML = `<option value="All">All Craft Skills</option>` +
+                        Array.from(skillsSet).sort().map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
                 }
+                renderArtisanArchive(allArtisansCache);
             } catch (err) {
                 console.error(err);
+                if (grid) {
+                    grid.innerHTML = `<div style="grid-column: 1 / -1; padding: 1rem; border: 1.5px dashed var(--ink); border-radius: var(--radius-sm); color: #C0392B;">Unable to load artisan profiles. <button class="btn-brutal-subtle" style="margin-left: 0.5rem;" onclick="loadArtisanProfiles()">Retry</button></div>`;
+                }
             }
+        }
+
+        function filterArtisanArchive() {
+            const q = (document.getElementById("artisanSearchInput")?.value || "").toLowerCase().trim();
+            const skill = document.getElementById("artisanCraftFilter")?.value || "All";
+            const filtered = allArtisansCache.filter(a => {
+                const skillOk = skill === "All" || (a.skills || []).includes(skill);
+                const blob = `${a.name} ${a.location} ${a.story} ${(a.skills || []).join(" ")}`.toLowerCase();
+                const qOk = !q || blob.includes(q);
+                return skillOk && qOk;
+            });
+            renderArtisanArchive(filtered);
+        }
+
+        function renderArtisanArchive(artisans) {
+            const grid = document.getElementById("artisanProfilesContainer");
+            if (!grid) return;
+            grid.innerHTML = "";
+            if (!artisans || artisans.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1 / -1; padding: 1.25rem; text-align: center; color: var(--ink-muted); border: 1.5px dashed var(--ink); border-radius: var(--radius-sm);">No matching artisans found.</div>`;
+                return;
+            }
+            artisans.forEach(a => {
+                const card = document.createElement("div");
+                card.className = "card-brutal";
+                card.innerHTML = `
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                        <img src="${escapeHtml(a.avatar_url)}" style="width: 52px; height: 52px; border-radius: var(--radius-sm); object-fit: cover; border: 2px solid var(--ink);" alt="${escapeHtml(a.name)}">
+                        <div>
+                            <h4 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;">${escapeHtml(a.name)}</h4>
+                            <div style="font-size: 0.78rem; color: var(--ink-muted);">📍 ${escapeHtml(a.location)}</div>
+                            <div style="font-size: 0.72rem; color: #008744; font-weight: 700; font-family: var(--font-mono);">★ ${a.rating} Master Artisan</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.5;">
+                        "${escapeHtml(a.story)}"
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
+                        ${(a.skills || []).map(s => `<span class="pill-tag" style="font-size: 0.6rem;">${escapeHtml(s)}</span>`).join('')}
+                    </div>
+                    <div style="border-top: 1.5px solid var(--ink); padding-top: 0.5rem; display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--ink-muted); font-family: var(--font-mono); font-weight: 700;">
+                        <span>Cap: ${a.monthly_capacity} u/mo</span>
+                        <span>${(a.languages || []).map(l => escapeHtml(l)).join(', ')}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
         }
 
         /* ------------------------------------------------------------- */
@@ -5062,11 +5147,27 @@
             document.getElementById("impactGoalsModal").classList.remove("active");
         }
 
-        function openCraftPassportModal() {
+        let lastPassportPayload = "";
+        let lastPassportSha256 = "";
+
+        async function computeSha256Hex(text) {
+            if (window.crypto && window.crypto.subtle) {
+                const encoded = new TextEncoder().encode(text);
+                const digest = await window.crypto.subtle.digest("SHA-256", encoded);
+                return "0x" + Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+            }
+            return "0x" + Array.from(text).reduce((acc, c) => ((acc << 5) - acc + c.charCodeAt(0)) | 0, 0).toString(16);
+        }
+
+        async function openCraftPassportModal() {
             const title = document.getElementById("catTitleField")?.value || "Handicraft";
-            const hash = "0x" + Array.from(title + Date.now()).map(c => c.charCodeAt(0).toString(16)).join('').slice(0, 40);
+            const category = document.getElementById("catCategoryField")?.value || "Craft";
+            const material = document.getElementById("catMaterialField")?.value || "Natural";
+            const price = document.getElementById("recPriceDisplay")?.innerText || "₹0";
+            lastPassportPayload = JSON.stringify({ title, category, material, price });
+            lastPassportSha256 = await computeSha256Hex(lastPassportPayload);
             const hashElem = document.getElementById("passportCryptoHash");
-            if (hashElem) hashElem.innerText = hash;
+            if (hashElem) hashElem.innerText = lastPassportSha256;
 
             // Live device GPS capture via HTML5 Geolocation API
             if (navigator.geolocation) {
@@ -5785,16 +5886,38 @@
             }
         }
 
-        async function loadHearAssistHub() {
-            if (!hearAssistData) {
+        async function verifyCraftPassportIntegrity() {
+            const recomputed = await computeSha256Hex(lastPassportPayload);
+            const hashElem = document.getElementById("passportCryptoHash");
+            const displayed = hashElem ? hashElem.innerText.trim() : "";
+            if (recomputed && recomputed === displayed) {
+                triggerToast("✓ Local SHA-256 record integrity verified (no live blockchain tx)");
+            } else {
+                triggerToast("⚠️ Integrity mismatch detected against canonical product record");
+            }
+        }
+
+        async function loadHearAssistHub(forceReload = false) {
+            const overview = document.getElementById("hearassistCraftOverview");
+            if (!hearAssistData || forceReload) {
+                if (overview) {
+                    overview.innerHTML = `<div style="padding: 1rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);">⏳ Loading skill pathways & empowerment schemes...</div>`;
+                }
                 try {
                     const res = await fetch("/api/v1/hearassist/empowerment");
-                    if (!res.ok) throw new Error("Failed to load HearAssist hub data");
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     hearAssistData = await res.json();
+                    if (!hearAssistData || !Array.isArray(hearAssistData.craft_pathways) || hearAssistData.craft_pathways.length === 0) {
+                        if (overview) {
+                            overview.innerHTML = `<div style="padding: 1rem; color: var(--ink-muted); font-size: 0.85rem;">No skill pathways available right now. <button class="btn-brutal-subtle" style="margin-left: 0.5rem;" onclick="loadHearAssistHub(true)">Retry</button></div>`;
+                        }
+                        return;
+                    }
                 } catch (err) {
                     console.error(err);
-                    const overview = document.getElementById("hearassistCraftOverview");
-                    if (overview) overview.innerHTML = `<div style="color: #C0392B; font-size: 0.85rem;">Unable to load HearAssist data. Please refresh.</div>`;
+                    if (overview) {
+                        overview.innerHTML = `<div style="color: #C0392B; font-size: 0.85rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;"><span>Unable to load HearAssist data (${escapeHtml(err.message)}).</span><button class="btn-brutal-subtle" onclick="loadHearAssistHub(true)">Retry</button></div>`;
+                    }
                     return;
                 }
             }
@@ -5954,7 +6077,7 @@
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div style="grid-column: 1 / -1; padding: 1.25rem; text-align: center; color: var(--ink-muted); border: 1.5px dashed var(--ink); border-radius: var(--radius-sm);">No matching schemes found for "${query}".</div>`;
+                grid.innerHTML = `<div style="grid-column: 1 / -1; padding: 1.25rem; text-align: center; color: var(--ink-muted); border: 1.5px dashed var(--ink); border-radius: var(--radius-sm);">No matching schemes found for "${escapeHtml(query)}".</div>`;
                 return;
             }
 
@@ -5998,8 +6121,10 @@
         /* ------------------------------------------------------------- */
         /* SUPABASE AUTHENTICATION CONTROLLER                            */
         /* ------------------------------------------------------------- */
-        // Auth gate: redirect to landing page if not signed in
-        if (localStorage.getItem("tirtha_demo_logged_in") !== "true" && !localStorage.getItem("tirtha_auth_token")) {
+        // Auth gate: allow HearAssist deep-links without redirect, otherwise require sign-in
+        const _urlParams = new URLSearchParams(window.location.search);
+        const _isHearAssistDeepLink = _urlParams.get("source") === "hearassist" || window.location.hash === "#hearassist";
+        if (!_isHearAssistDeepLink && localStorage.getItem("tirtha_demo_logged_in") !== "true" && !localStorage.getItem("tirtha_auth_token")) {
             window.location.replace("/");
         }
 

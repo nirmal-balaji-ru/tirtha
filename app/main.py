@@ -379,8 +379,14 @@ def enhance_image_endpoint(request: ImageEnhanceRequest):
 async def enhance_image_upload(file: UploadFile = File(...)):
     """Uploads and enhances raw image file, returning direct image stream."""
     try:
+        if not file.content_type or not file.content_type.startswith("image/"):
+            raise HTTPException(status_code=400, detail="Only image files (JPEG, PNG, WEBP) are supported.")
         from PIL import Image
         contents = await file.read()
+        if not contents:
+            raise HTTPException(status_code=400, detail="Uploaded image file is empty.")
+        if len(contents) > 10 * 1024 * 1024:
+            raise HTTPException(status_code=400, detail="Image file exceeds 10MB limit.")
         img = Image.open(io.BytesIO(contents))
         enhanced_img, _ = enhance_product_image_pil(img)
         

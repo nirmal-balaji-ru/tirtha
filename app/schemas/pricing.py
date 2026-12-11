@@ -76,8 +76,9 @@ class CostBreakdown(BaseModel):
     labor_cost: float = Field(..., description="Calculated labor cost.")
     overhead_cost: float = Field(..., description="Overhead costs.")
     total_cost: float = Field(..., description="Sum of materials, labor, and overhead (floor cost).")
-    profit_margin_at_recommended: float = Field(..., description="Absolute profit in INR at recommended price.")
-    profit_margin_percentage: float = Field(..., description="Profit percentage relative to cost.")
+    profit_margin_at_recommended: float = Field(..., description="Absolute profit in INR at recommended price (Selling Price - Total Cost).")
+    profit_margin_percentage: float = Field(..., description="Profit Margin % = (Profit / Selling Price) * 100.")
+    markup_percentage: float = Field(0.0, description="Markup % = (Profit / Total Cost) * 100.")
 
 class MultilingualExplanation(BaseModel):
     en: str = Field(..., description="English explanation of the price recommendation.")

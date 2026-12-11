@@ -7,22 +7,28 @@ import requests
 
 logger = logging.getLogger("supabase_service")
 
-# Supabase Credentials from Environment
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
-SUPABASE_KEY = os.environ.get("SUPABASE_KEY", os.environ.get("SUPABASE_ANON_KEY", os.environ.get("SUPABASE_SERVICE_ROLE_KEY", ""))).strip()
-
-# Headers for direct Supabase PostgREST API
-HEADERS = {
-    "apikey": SUPABASE_KEY,
-    "Authorization": f"Bearer {SUPABASE_KEY}",
-    "Content-Type": "application/json",
-    "Prefer": "return=representation"
-} if SUPABASE_KEY else {}
+# Supabase Credentials from Environment (resolved dynamically after load_dotenv)
+def _get_supabase_creds() -> tuple[str, str, Dict[str, str]]:
+    url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    key = (
+        os.environ.get("SUPABASE_KEY")
+        or os.environ.get("SUPABASE_ANON_KEY")
+        or os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+        or ""
+    ).strip()
+    headers = {
+        "apikey": key,
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+    } if key else {}
+    return url, key, headers
 
 
 def is_supabase_enabled() -> bool:
     """Returns True if live Supabase connection is configured."""
-    return bool(SUPABASE_URL and SUPABASE_KEY)
+    url, key, _ = _get_supabase_creds()
+    return bool(url and key and "your-project-ref" not in url)
 
 
 # ======================================================================
@@ -32,8 +38,9 @@ def get_all_artisans() -> List[Dict[str, Any]]:
     """Fetches all master artisans from Supabase or local store."""
     if is_supabase_enabled():
         try:
-            url = f"{SUPABASE_URL}/rest/v1/artisans?select=*"
-            res = requests.get(url, headers=HEADERS, timeout=4)
+            sb_url, _, sb_headers = _get_supabase_creds()
+            url = f"{sb_url}/rest/v1/artisans?select=*"
+            res = requests.get(url, headers=sb_headers, timeout=4)
             if res.status_code == 200:
                 data = res.json()
                 if data and len(data) > 0:
@@ -59,7 +66,8 @@ def insert_product(product: Dict[str, Any]) -> Dict[str, Any]:
     """Inserts a generated catalog product into Supabase or local store."""
     if is_supabase_enabled():
         try:
-            url = f"{SUPABASE_URL}/rest/v1/products"
+            sb_url, _, sb_headers = _get_supabase_creds()
+            url = f"{sb_url}/rest/v1/products"
             # Format payload for PostgreSQL
             clean_product = {
                 "id": product.get("id"),
@@ -75,7 +83,7 @@ def insert_product(product: Dict[str, Any]) -> Dict[str, Any]:
                 "enhanced_image_url": product.get("enhanced_image_url", ""),
                 "raw_image_url": product.get("raw_image_url", "")
             }
-            res = requests.post(url, headers=HEADERS, json=clean_product, timeout=4)
+            res = requests.post(url, headers=sb_headers, json=clean_product, timeout=4)
             if res.status_code in [200, 201]:
                 return res.json()[0] if isinstance(res.json(), list) and len(res.json()) > 0 else clean_product
         except Exception as e:
@@ -100,8 +108,9 @@ def get_all_products() -> List[Dict[str, Any]]:
     """Fetches all cataloged products from Supabase or local store."""
     if is_supabase_enabled():
         try:
-            url = f"{SUPABASE_URL}/rest/v1/products?select=*"
-            res = requests.get(url, headers=HEADERS, timeout=4)
+            sb_url, _, sb_headers = _get_supabase_creds()
+            url = f"{sb_url}/rest/v1/products?select=*"
+            res = requests.get(url, headers=sb_headers, timeout=4)
             if res.status_code == 200:
                 return res.json()
         except Exception as e:
@@ -124,7 +133,8 @@ def save_contact_inquiry(inquiry: Dict[str, Any]) -> Dict[str, Any]:
     """Saves a direct B2B proposal into Supabase or local store."""
     if is_supabase_enabled():
         try:
-            url = f"{SUPABASE_URL}/rest/v1/contact_inquiries"
+            sb_url, _, sb_headers = _get_supabase_creds()
+            url = f"{sb_url}/rest/v1/contact_inquiries"
             clean_inq = {
                 "id": inquiry.get("inquiry_id") or inquiry.get("id"),
                 "buyer_id": inquiry.get("buyer_id", "buyer_001"),
@@ -139,7 +149,7 @@ def save_contact_inquiry(inquiry: Dict[str, Any]) -> Dict[str, Any]:
                 "message": inquiry.get("message", ""),
                 "status": inquiry.get("status", "pending_artisan_consent")
             }
-            res = requests.post(url, headers=HEADERS, json=clean_inq, timeout=4)
+            res = requests.post(url, headers=sb_headers, json=clean_inq, timeout=4)
             if res.status_code in [200, 201]:
                 return res.json()[0] if isinstance(res.json(), list) and len(res.json()) > 0 else clean_inq
         except Exception as e:

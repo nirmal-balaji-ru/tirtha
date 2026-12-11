@@ -574,9 +574,15 @@
     </div>
 
     <script>
-        // If already logged in, go straight to dashboard
+        // Pass HearAssist deep-link straight to the HearAssist Hub in dashboard
+        const _landingParams = new URLSearchParams(window.location.search);
+        if ((_landingParams.get("source") || "").toLowerCase() === "hearassist" || (window.location.hash || "").toLowerCase().includes("hearassist")) {
+            window.location.replace("/dashboard" + window.location.search + window.location.hash);
+        }
+
+        // If already logged in, go straight to dashboard (preserving query/hash)
         if (localStorage.getItem("tirtha_demo_logged_in") === "true" || localStorage.getItem("tirtha_auth_token")) {
-            window.location.replace("/dashboard");
+            window.location.replace("/dashboard" + window.location.search + window.location.hash);
         }
 
         function getStoredUsers() {

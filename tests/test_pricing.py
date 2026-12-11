@@ -123,6 +123,8 @@ def test_pricing_calculation_cold_start():
     # Recommended Price (fallback 25% markup) = 1600 * 1.25 = 2000 INR
     assert data["floor_price"] == 1760.0
     assert data["recommended_price"] == 2000.0
+    assert data["cost_breakdown"]["profit_margin_percentage"] == 20.0
+    assert data["cost_breakdown"]["markup_percentage"] == 25.0
     
     # Confidence score should be low because of cold start
     assert data["confidence_score"] <= 60.0
@@ -142,3 +144,36 @@ def test_pricing_validation_errors():
     }
     response = client.post("/api/v1/pricing/recommend", json=bad_payload)
     assert response.status_code == 422
+
+
+def test_pricing_margin_vs_markup_formulas():
+    """Verify Profit Margin = (Profit / Selling Price)*100 and Markup = (Profit / Total Cost)*100."""
+    payload = {
+        "category": "Basket",
+        "material": "Bamboo",
+        "material_cost": 250.0,
+        "labor_hours": 24.0,
+        "target_daily_wage": 500.0,
+        "overhead_cost": 50.0
+    }
+    response = client.post("/api/v1/pricing/recommend", json=payload)
+    assert response.status_code == 200
+    data = response.json()
+    cb = data["cost_breakdown"]
+    rec = data["recommended_price"]
+    total_cost = cb["total_cost"]
+    profit = cb["profit_margin_at_recommended"]
+
+    assert round(rec - total_cost, 2) == round(profit, 2)
+    assert cb["profit_margin_percentage"] == round((profit / rec) * 100, 1)
+    assert cb["markup_percentage"] == round((profit / total_cost) * 100, 1)
+    assert cb["markup_percentage"] != cb["profit_margin_percentage"]
+
+
+def test_image_enhance_file_validation_rejects_non_image():
+    """Verify /api/v1/image/enhance-file rejects non-image uploads with HTTP 400."""
+    response = client.post(
+        "/api/v1/image/enhance-file",
+        files={"file": ("not_an_image.txt", b"hello world", "text/plain")},
+    )
+    assert response.status_code == 400

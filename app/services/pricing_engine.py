@@ -132,8 +132,12 @@ class PricingEngine:
         ceiling_price = math.ceil(round(recommended_price * ceiling_markup, 4))
 
         # 5. Formulate Cost Breakdown
+        # Profit = Selling Price - Total Cost
+        # Profit Margin (%) = (Profit / Selling Price) * 100
+        # Markup (%) = (Profit / Total Cost) * 100
         profit_margin_rec = recommended_price - total_cost
-        profit_percentage = (profit_margin_rec / total_cost) * 100 if total_cost > 0 else 0.0
+        profit_margin_pct = (profit_margin_rec / recommended_price) * 100 if recommended_price > 0 else 0.0
+        markup_pct = (profit_margin_rec / total_cost) * 100 if total_cost > 0 else 0.0
 
         cost_breakdown = CostBreakdown(
             material_cost=round(request.material_cost, 2),
@@ -141,7 +145,8 @@ class PricingEngine:
             overhead_cost=round(request.overhead_cost, 2),
             total_cost=round(total_cost, 2),
             profit_margin_at_recommended=round(profit_margin_rec, 2),
-            profit_margin_percentage=round(profit_percentage, 1)
+            profit_margin_percentage=round(profit_margin_pct, 1),
+            markup_percentage=round(markup_pct, 1)
         )
 
         # 6. Formulate Market Comparison
@@ -182,21 +187,22 @@ class PricingEngine:
         hrs_val = int(request.labor_hours)
         mkt_median = int(market.median_market_price)
         profit_val = int(cost.profit_margin_at_recommended)
-        profit_pct = int(cost.profit_margin_percentage)
+        profit_pct = round(cost.profit_margin_percentage, 1)
+        markup_pct = round(cost.markup_percentage, 1)
 
         # English Explanation
         if is_cold_start:
             en_desc = (
                 f"We recommend a price of ₹{rec_val:,}. This covers your material cost (₹{mat_val:,}) "
                 f"and pays you a fair wage of ₹{lab_val:,} for your {hrs_val} hours of work. "
-                f"We couldn't find matching items online, so we added a standard 25% profit margin (₹{profit_val:,})."
+                f"We couldn't find matching items online, so we added a {markup_pct}% markup ({profit_pct}% profit margin, ₹{profit_val:,})."
             )
         else:
             en_desc = (
                 f"We recommend a price of ₹{rec_val:,}. This covers your material cost (₹{mat_val:,}) "
                 f"and pays you a fair wage of ₹{lab_val:,} for your {hrs_val} hours of work. "
-                f"Similar items online typically sell for about ₹{mkt_median:,}, which gives you a competitive "
-                f"profit margin of {profit_pct}% (₹{profit_val:,}) without overpricing."
+                f"Similar items online typically sell for about ₹{mkt_median:,}, giving you a "
+                f"{profit_pct}% profit margin ({markup_pct}% markup, ₹{profit_val:,}) without overpricing."
             )
 
         # Hindi Explanation

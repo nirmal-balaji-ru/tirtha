@@ -68,7 +68,7 @@ def call_groq_with_pool(payload: Dict[str, Any], timeout: int = 15) -> Optional[
     Executes a Groq API request, cycling through the key pool if a key
     hits rate limits (HTTP 429) or transient network errors.
     """
-    max_attempts = min(len(groq_pool.keys), 7)
+    max_attempts = max(len(groq_pool.keys), 1)
     url = "https://api.groq.com/openai/v1/chat/completions"
 
     for attempt in range(max_attempts):
