@@ -380,6 +380,37 @@
             font-size: 0.8rem;
             margin-bottom: 1rem;
         }
+
+        .auth-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-cream);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            color: var(--ink-muted);
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+            color: #FFF;
+            border-color: var(--ink);
+        }
+
+        .pw-hint {
+            font-size: 0.73rem;
+            color: var(--ink-muted);
+            margin-top: 0.3rem;
+        }
     </style>
 </head>
 <body>
@@ -487,29 +518,56 @@
         TIRTHA • Autonomous Digital Commerce for Indian Artisans • VIT-AP University Research Initiative
     </footer>
 
-    <!-- Sign In Modal -->
+    <!-- Sign In / Create Account Modal -->
     <div id="loginModal" class="modal-backdrop" onclick="if(event.target === this) closeLoginModal()">
         <div class="modal-card">
             <button class="modal-close" onclick="closeLoginModal()" aria-label="Close">
                 <span class="material-icons-round">close</span>
             </button>
-            <h2>Sign In to TIRTHA</h2>
-            <p class="modal-sub">Enter your User ID and 6-digit password to access the dashboard.</p>
+            <h2 id="modalTitle">Sign In to TIRTHA</h2>
+            <p id="modalSub" class="modal-sub">Enter your User ID and password to access the dashboard.</p>
 
-            <div id="loginError" class="error-msg">Invalid User ID or 6-digit password.</div>
+            <div class="auth-tabs">
+                <button id="tabSignIn" type="button" class="auth-tab active" onclick="switchAuthMode('signin')">Sign In</button>
+                <button id="tabSignUp" type="button" class="auth-tab" onclick="switchAuthMode('signup')">Create Account</button>
+            </div>
 
-            <form onsubmit="handleLogin(event)">
+            <div id="loginError" class="error-msg">Invalid User ID or password.</div>
+
+            <!-- Sign In Form -->
+            <form id="signInForm" onsubmit="handleLogin(event)">
                 <div class="form-group">
                     <label for="loginId">User ID</label>
                     <input id="loginId" type="text" placeholder="Enter User ID" required autocomplete="username" />
                 </div>
                 <div class="form-group">
-                    <label for="loginPassword">6-Digit Password</label>
-                    <input id="loginPassword" type="password" placeholder="••••••" maxlength="6" minlength="6" pattern="\d{6}" required autocomplete="current-password" />
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" type="password" placeholder="••••••" required autocomplete="current-password" />
                 </div>
                 <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 0.72rem;">
                     <span class="material-icons-round" style="font-size: 17px;">login</span>
                     Sign In
+                </button>
+            </form>
+
+            <!-- Create Account Form -->
+            <form id="signUpForm" onsubmit="handleSignUp(event)" style="display: none;">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input id="signupName" type="text" placeholder="Enter your name" required autocomplete="name" />
+                </div>
+                <div class="form-group">
+                    <label for="signupId">Create Username</label>
+                    <input id="signupId" type="text" placeholder="Choose a username" required autocomplete="username" />
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Create Password</label>
+                    <input id="signupPassword" type="password" placeholder="Min 6 chars, 1 Capital, 1 Special" required autocomplete="new-password" />
+                    <div class="pw-hint">At least 6 characters, 1 uppercase letter (A-Z), and 1 special character (!@#$...).</div>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 0.72rem;">
+                    <span class="material-icons-round" style="font-size: 17px;">person_add</span>
+                    Create Account
                 </button>
             </form>
         </div>
@@ -521,9 +579,31 @@
             window.location.replace("/dashboard");
         }
 
+        function getStoredUsers() {
+            try {
+                return JSON.parse(localStorage.getItem("tirtha_users") || "[]");
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function switchAuthMode(mode) {
+            const err = document.getElementById("loginError");
+            err.style.display = "none";
+            const isSignIn = mode === "signin";
+            document.getElementById("tabSignIn").classList.toggle("active", isSignIn);
+            document.getElementById("tabSignUp").classList.toggle("active", !isSignIn);
+            document.getElementById("signInForm").style.display = isSignIn ? "block" : "none";
+            document.getElementById("signUpForm").style.display = isSignIn ? "none" : "block";
+            document.getElementById("modalTitle").innerText = isSignIn ? "Sign In to TIRTHA" : "Create TIRTHA Account";
+            document.getElementById("modalSub").innerText = isSignIn
+                ? "Enter your User ID and password to access the dashboard."
+                : "Enter your name, username, and a strong password.";
+        }
+
         function openLoginModal() {
             document.getElementById("loginModal").style.display = "flex";
-            document.getElementById("loginError").style.display = "none";
+            switchAuthMode("signin");
             document.getElementById("loginId").focus();
         }
 
@@ -536,14 +616,47 @@
             const userId = document.getElementById("loginId").value.trim();
             const password = document.getElementById("loginPassword").value.trim();
 
-            if (userId === "artisan" && password === "123456") {
+            const users = getStoredUsers();
+            const matched = users.find(u => u.username === userId && u.password === password);
+
+            if ((userId === "artisan" && password === "123456") || matched) {
                 localStorage.setItem("tirtha_demo_logged_in", "true");
                 localStorage.setItem("tirtha_demo_user", userId);
                 window.location.href = "/dashboard";
             } else {
                 const err = document.getElementById("loginError");
+                err.innerText = "Invalid User ID or password.";
                 err.style.display = "block";
             }
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            const name = document.getElementById("signupName").value.trim();
+            const username = document.getElementById("signupId").value.trim();
+            const password = document.getElementById("signupPassword").value;
+            const err = document.getElementById("loginError");
+
+            const hasUpper = /[A-Z]/.test(password);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>_\-+=~`[\]\\;/]/.test(password);
+            if (password.length < 6 || !hasUpper || !hasSpecial) {
+                err.innerText = "Password must be at least 6 characters with 1 capital letter and 1 special character.";
+                err.style.display = "block";
+                return;
+            }
+
+            const users = getStoredUsers();
+            if (username === "artisan" || users.some(u => u.username === username)) {
+                err.innerText = "Username already exists. Please choose another or Sign In.";
+                err.style.display = "block";
+                return;
+            }
+
+            users.push({ name, username, password });
+            localStorage.setItem("tirtha_users", JSON.stringify(users));
+            localStorage.setItem("tirtha_demo_logged_in", "true");
+            localStorage.setItem("tirtha_demo_user", username);
+            window.location.href = "/dashboard";
         }
     </script>
 </body>
