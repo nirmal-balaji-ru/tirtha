@@ -6081,7 +6081,11 @@
                 document.getElementById("authProfileRole").innerText = `${roleMap[currentAuthUser.role] || currentAuthUser.role} • ${currentAuthUser.mode === 'supabase' ? 'Supabase Verified' : 'Local Preview'}`;
             } else {
                 if (btn) {
-                    btn.innerHTML = `<span class="material-icons-round" style="font-size: 15px;">login</span> Sign In`;
+                    if (localStorage.getItem("tirtha_demo_logged_in") === "true") {
+                        btn.innerHTML = `<span class="material-icons-round" style="font-size: 15px;">logout</span> Sign Out`;
+                    } else {
+                        btn.innerHTML = `<span class="material-icons-round" style="font-size: 15px;">login</span> Sign In`;
+                    }
                 }
                 if (signedInView) signedInView.style.display = "none";
                 if (formView) formView.style.display = "block";
