@@ -2599,8 +2599,8 @@
             <button class="btn-brutal-subtle" onclick="openImpactModal()" style="padding: 0.45rem 0.8rem; font-size: 0.74rem;">
                 <span class="material-icons-round" style="font-size: 15px; color: var(--primary);">volunteer_activism</span> Impact Matrix
             </button>
-            <button id="authHeaderBtn" class="btn-brutal-black" onclick="openAuthModal()" style="padding: 0.45rem 0.85rem; font-size: 0.74rem;">
-                <span class="material-icons-round" style="font-size: 15px;">login</span> Sign In
+            <button id="authHeaderBtn" class="btn-brutal-black" onclick="handleHeaderAuthClick()" style="padding: 0.45rem 0.85rem; font-size: 0.74rem;">
+                <span class="material-icons-round" style="font-size: 15px;">logout</span> Sign Out
             </button>
             <div class="status-badge-brutal">
                 <span class="live-dot"></span>
@@ -5998,6 +5998,19 @@
         /* ------------------------------------------------------------- */
         /* SUPABASE AUTHENTICATION CONTROLLER                            */
         /* ------------------------------------------------------------- */
+        // Auth gate: redirect to landing page if not signed in
+        if (localStorage.getItem("tirtha_demo_logged_in") !== "true" && !localStorage.getItem("tirtha_auth_token")) {
+            window.location.replace("/");
+        }
+
+        function handleHeaderAuthClick() {
+            if (localStorage.getItem("tirtha_demo_logged_in") === "true" || currentAuthUser) {
+                signOutSupabase();
+            } else {
+                openAuthModal();
+            }
+        }
+
         let currentAuthTab = "login";
         let authStatusMeta = { supabase_configured: false, google_oauth_url: null };
         let currentAuthUser = null;
@@ -6179,10 +6192,10 @@
                 });
             } catch (e) {}
             localStorage.removeItem("tirtha_auth_token");
+            localStorage.removeItem("tirtha_demo_logged_in");
+            localStorage.removeItem("tirtha_demo_user");
             currentAuthUser = null;
-            updateAuthHeaderUI();
-            closeAuthModal();
-            triggerToast("Signed out.");
+            window.location.replace("/");
         }
     </script>
 </body>

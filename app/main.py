@@ -119,6 +119,25 @@ logger.info("All AI services and registries successfully initialized.")
 
 @app.get("/", response_class=HTMLResponse)
 def read_root():
+    """Serves the landing page."""
+    candidates = [
+        STATIC_DIR / "landing.html",
+        Path(__file__).resolve().parent / "static" / "landing.html",
+        Path.cwd() / "app" / "static" / "landing.html"
+    ]
+    for p in candidates:
+        if p.exists():
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    return HTMLResponse(content=f.read())
+            except Exception as e:
+                logger.error(f"Failed to read landing page from {p}: {e}")
+                return HTMLResponse(content=f"<h1>Error loading portal: {str(e)}</h1>", status_code=500)
+    return HTMLResponse(content="<h1>TIRTHA — AI Artisan Market Linkage Portal</h1>", status_code=200)
+
+
+@app.get("/dashboard", response_class=HTMLResponse)
+def read_dashboard():
     """Serves the unified interactive artisan & buyer web portal."""
     candidates = [
         STATIC_DIR / "index.html",

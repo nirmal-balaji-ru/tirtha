@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TIRTHA — AI Virtual Business Manager for Indian Artisans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-cream: #F8F7F2;
+            --bg-card: #FFFFFF;
+            --ink: #111F16;
+            --ink-muted: #526358;
+            --primary: #1B4332;
+            --primary-hover: #122E22;
+            --accent-terracotta: #B84A2E;
+            --accent-gold: #D49A2A;
+            --accent-lime: #A3D977;
+            --border: #D9E2DC;
+            --shadow-brutal: 0 4px 16px rgba(17, 31, 22, 0.06);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-cream);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Ticker */
+        .top-ticker {
+            background: var(--primary);
+            color: #E8F3EC;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            padding: 0.45rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 1.5px solid var(--ink);
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-card);
+            border-bottom: 1.5px solid var(--border);
+            padding: 0.9rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .brand-badge {
+            background: var(--primary);
+            color: #FFF;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.04em;
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+        }
+
+        .brand-sub {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .brand-sub span {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFF;
+            border: 1.5px solid var(--ink);
+            border-radius: 10px;
+            padding: 0.6rem 1.25rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: transform 0.15s, background 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Main */
+        main {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+            flex: 1;
+        }
+
+        .hero-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            padding: 2.75rem;
+            box-shadow: var(--shadow-brutal);
+            display: grid;
+            grid-template-columns: 1.25fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+            margin-bottom: 2.25rem;
+        }
+
+        @media (max-width: 860px) {
+            .hero-card { grid-template-columns: 1fr; padding: 1.75rem; }
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #F4F7F4;
+            color: var(--primary);
+        }
+
+        .pill.terracotta { color: var(--accent-terracotta); background: #FDF3F0; border-color: #F2D2C9; }
+        .pill.gold { color: #9A6B00; background: #FFF9E6; border-color: #F3DF9E; }
+
+        h1 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        h1 span { color: var(--accent-terracotta); }
+
+        .hero-desc {
+            color: var(--ink-muted);
+            font-size: 1rem;
+            line-height: 1.65;
+            margin-bottom: 1.6rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .stat-chip {
+            border: 1px solid var(--border);
+            background: var(--bg-cream);
+            border-radius: 10px;
+            padding: 0.5rem 0.85rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .stat-chip strong {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+        }
+
+        .flow-box {
+            background: var(--primary);
+            color: #FFF;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1.5px solid var(--ink);
+        }
+
+        .flow-box-header {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-lime);
+            margin-bottom: 1.1rem;
+        }
+
+        .flow-steps {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .flow-step {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 0.85rem;
+        }
+
+        .flow-step .material-icons-round {
+            font-size: 20px;
+            color: var(--accent-lime);
+            margin-bottom: 0.35rem;
+        }
+
+        .flow-step h4 {
+            font-size: 0.82rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .flow-step p {
+            font-size: 0.72rem;
+            color: #D0E3D7;
+        }
+
+        /* About / Features Grid */
+        .section-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 1.35rem;
+            box-shadow: var(--shadow-brutal);
+        }
+
+        .feature-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #EDF5F0;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card h3 {
+            font-size: 0.98rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-card p {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            line-height: 1.55;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.25rem;
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            border-top: 1px solid var(--border);
+            background: var(--bg-card);
+        }
+
+        /* Login Modal */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 31, 22, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            max-width: 410px;
+            width: 100%;
+            padding: 1.75rem;
+            box-shadow: 0 12px 32px rgba(17, 31, 22, 0.18);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--ink-muted);
+        }
+
+        .modal-card h2 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-sub {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .error-msg {
+            display: none;
+            background: #FDF2F2;
+            color: #B91C1C;
+            border: 1px solid #FECACA;
+            border-radius: 8px;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-ticker">
+        <span>+31% LIVING WAGE FLOOR GUARANTEE</span>
+        <span>•</span>
+        <span>B2B COLLABORATIVE GUILD CLUSTERS</span>
+        <span>•</span>
+        <span>ONDC &amp; GEM READY AUTO-CATALOGING</span>
+    </div>
+
+    <header>
+        <div class="brand">
+            <div class="brand-badge">TIRTHA</div>
+            <div class="brand-sub">
+                AI Artisan Market Linkage
+                <span>VIT-AP RESEARCH INITIATIVE</span>
+            </div>
+        </div>
+        <button class="btn-primary" onclick="openLoginModal()">
+            <span class="material-icons-round" style="font-size: 17px;">login</span>
+            Sign In
+        </button>
+    </header>
+
+    <main>
+        <section class="hero-card">
+            <div>
+                <div class="pill-row">
+                    <span class="pill terracotta">VOCAL FOR LOCAL</span>
+                    <span class="pill gold">GI HERITAGE PROTECTION</span>
+                    <span class="pill">FAIR LIVING WAGE</span>
+                </div>
+                <h1>Voice In. <span>Smart Catalog Out.</span></h1>
+                <p class="hero-desc">
+                    <strong>TIRTHA</strong> is an autonomous AI Virtual Business Manager built for rural Indian artisans. Speak in your native dialect, snap a raw photo, and let AI generate studio-grade 1080×1080 catalogs, fair living-wage pricing, and direct ONDC &amp; B2B guild orders.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-chip"><strong>365 DAYS</strong> Market Access</div>
+                    <div class="stat-chip"><strong>0% TYPING</strong> 6 Indic Dialects</div>
+                    <div class="stat-chip"><strong>+31% MARGIN</strong> Fair Wage</div>
+                </div>
+                <button class="btn-primary" onclick="openLoginModal()" style="padding: 0.75rem 1.5rem; font-size: 0.92rem;">
+                    <span class="material-icons-round" style="font-size: 18px;">lock_open</span>
+                    Sign In to Dashboard
+                </button>
+            </div>
+
+            <div class="flow-box">
+                <div class="flow-box-header">
+                    <span>AUTONOMOUS FLOW</span>
+                    <span>PIPELINE ACTIVE</span>
+                </div>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <span class="material-icons-round">mic</span>
+                        <h4>Voice In</h4>
+                        <p>6 Indic dialects with zero typing</p>
+                    </div>
+                    <div class="flow-step">
+                        <span class="material-icons-round">auto_fix_high</span>
+                        <h4>1080p AI Studio</h4>
+                        <p>Instant white-plinth product photos</p>
+                    </div>
+                    <div class="flow-step">
+                        <span class="material-icons-round">payments</span>
+                        <h4>Fair Price</h4>
+                        <p>Cost-plus living-wage formula</p>
+                    </div>
+                    <div class="flow-step">
+                        <span class="material-icons-round">groups</span>
+                        <h4>B2B Guild</h4>
+                        <p>Pool village artisans for bulk RFQs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title">About the Project</h2>
+        <section class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><span class="material-icons-round">record_voice_over</span></div>
+                <h3>Multilingual Speech AI</h3>
+                <p>Artisans speak naturally in Telugu, Hindi, Tamil, Kannada, Malayalam, or English—no keyboard or English literacy needed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><span class="material-icons-round">photo_camera</span></div>
+                <h3>AI Product Image Studio</h3>
+                <p>Automatically removes cluttered workshop backgrounds and mounts crafts onto a clean 1080×1080 e-commerce canvas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><span class="material-icons-round">verified</span></div>
+                <h3>ONDC &amp; Craft Passport</h3>
+                <p>Generates bilingual ONDC/GeM catalogs with SHA-256 cryptographic provenance and downloadable PDF certificates.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><span class="material-icons-round">hub</span></div>
+                <h3>B2B Guild Pooling</h3>
+                <p>Clusters neighboring artisans within 30 km to fulfill large corporate orders from 500 to 10,000+ units.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        TIRTHA • Autonomous Digital Commerce for Indian Artisans • VIT-AP University Research Initiative
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div id="loginModal" class="modal-backdrop" onclick="if(event.target === this) closeLoginModal()">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeLoginModal()" aria-label="Close">
+                <span class="material-icons-round">close</span>
+            </button>
+            <h2>Sign In to TIRTHA</h2>
+            <p class="modal-sub">Enter your User ID and 6-digit password to access the dashboard.</p>
+
+            <div id="loginError" class="error-msg">Invalid User ID or 6-digit password.</div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginId">User ID</label>
+                    <input id="loginId" type="text" placeholder="Enter User ID" required autocomplete="username" />
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">6-Digit Password</label>
+                    <input id="loginPassword" type="password" placeholder="••••••" maxlength="6" minlength="6" pattern="\d{6}" required autocomplete="current-password" />
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 0.72rem;">
+                    <span class="material-icons-round" style="font-size: 17px;">login</span>
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // If already logged in, go straight to dashboard
+        if (localStorage.getItem("tirtha_demo_logged_in") === "true" || localStorage.getItem("tirtha_auth_token")) {
+            window.location.replace("/dashboard");
+        }
+
+        function openLoginModal() {
+            document.getElementById("loginModal").style.display = "flex";
+            document.getElementById("loginError").style.display = "none";
+            document.getElementById("loginId").focus();
+        }
+
+        function closeLoginModal() {
+            document.getElementById("loginModal").style.display = "none";
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const userId = document.getElementById("loginId").value.trim();
+            const password = document.getElementById("loginPassword").value.trim();
+
+            if (userId === "artisan" && password === "123456") {
+                localStorage.setItem("tirtha_demo_logged_in", "true");
+                localStorage.setItem("tirtha_demo_user", userId);
+                window.location.href = "/dashboard";
+            } else {
+                const err = document.getElementById("loginError");
+                err.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
