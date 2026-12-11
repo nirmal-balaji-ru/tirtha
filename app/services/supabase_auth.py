@@ -1,4 +1,5 @@
 import os
+import time
 import uuid
 import logging
 from typing import Optional, Dict, Any
@@ -18,6 +19,7 @@ logger = logging.getLogger("supabase_auth")
 
 LOCAL_PREVIEW_SECRET = os.environ.get("TIRTHA_AUTH_SECRET", "tirtha-local-preview-secret-key-2026")
 _PREVIEW_USERS: Dict[str, Dict[str, Any]] = {}
+_REVOKED_PREVIEW_TOKENS: set[str] = set()
 
 
 def _get_supabase_config() -> tuple[str, str]:
@@ -67,6 +69,10 @@ def _build_profile_from_supabase_user(user_obj: Dict[str, Any], fallback_role: s
 
 def _issue_preview_token(profile: AuthUserProfile) -> str:
     payload = profile.model_dump()
+    payload["iss"] = "tirtha-local-preview"
+    payload["typ"] = "preview_access"
+    payload["jti"] = uuid.uuid4().hex
+    payload["exp"] = int(time.time()) + 86400
     return jwt.encode(payload, LOCAL_PREVIEW_SECRET, algorithm="HS256")
 
 
@@ -227,14 +233,28 @@ def get_current_user(access_token: str) -> Optional[AuthUserProfile]:
             logger.warning(f"Supabase token verification failed: {e}")
         return None
 
+    if access_token in _REVOKED_PREVIEW_TOKENS:
+        return None
+
     try:
-        decoded = jwt.decode(access_token, LOCAL_PREVIEW_SECRET, algorithms=["HS256"])
+        decoded = jwt.decode(
+            access_token,
+            LOCAL_PREVIEW_SECRET,
+            algorithms=["HS256"],
+            issuer="tirtha-local-preview",
+        )
+        if decoded.get("typ") != "preview_access":
+            return None
+        for claim in ("exp", "iss", "typ", "jti"):
+            decoded.pop(claim, None)
         return AuthUserProfile(**decoded)
     except Exception:
         return None
 
 
 def logout_user(access_token: Optional[str] = None) -> Dict[str, Any]:
+    if access_token:
+        _REVOKED_PREVIEW_TOKENS.add(access_token)
     if access_token and is_supabase_auth_configured():
         url, key = _get_supabase_config()
         headers = {"apikey": key, "Authorization": f"Bearer {access_token}"}

@@ -118,7 +118,92 @@ def test_auto_white_balance_and_adaptive_lighting():
     lit_img = adaptive_lighting_correction(warm_img)
     assert lit_img.size == (300, 300)
 
-    # Verify full studio pipeline generates 1080x1080 pure white canvas
+    # Verify full studio pipeline generates 1080x1080 transparent RGBA canvas
     studio_res, bg_rem = enhance_product_image_pil(warm_img, canvas_size=1080)
     assert studio_res.size == (1080, 1080)
+    assert studio_res.mode == "RGBA"
     assert bg_rem is True
+
+
+def test_rembg_10_varied_images_and_concurrent_uploads():
+    """Verify rembg/segmentation across 10 varied product images + 4 concurrent uploads preserving PNG alpha."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from app.services.image_enhancer import enhance_product_image_pil
+
+    samples = []
+    # 1. White background
+    img1 = Image.new("RGB", (320, 320), (250, 250, 250))
+    ImageDraw.Draw(img1).ellipse((80, 80, 240, 240), fill=(150, 90, 40))
+    samples.append(("white_bg", img1))
+    # 2. Dark background
+    img2 = Image.new("RGB", (320, 320), (18, 22, 20))
+    ImageDraw.Draw(img2).rectangle((90, 70, 230, 250), fill=(210, 160, 70))
+    samples.append(("dark_bg", img2))
+    # 3. Complex grid background
+    img3 = Image.new("RGB", (320, 320), (45, 95, 55))
+    d3 = ImageDraw.Draw(img3)
+    for x in range(0, 320, 16):
+        d3.line((x, 0, x, 320), fill=(85, 130, 90), width=2)
+    d3.ellipse((75, 75, 245, 245), fill=(185, 95, 50))
+    samples.append(("complex_grid", img3))
+    # 4. Thin spokes / weave
+    img4 = Image.new("RGB", (300, 300), (242, 240, 235))
+    d4 = ImageDraw.Draw(img4)
+    d4.ellipse((70, 70, 230, 230), outline=(120, 75, 30), width=8)
+    for i in range(0, 160, 20):
+        d4.line((70 + i, 70, 230 - i, 230), fill=(120, 75, 30), width=4)
+    samples.append(("thin_edges", img4))
+    # 5. Small image (160x160)
+    img5 = Image.new("RGB", (160, 160), (235, 235, 235))
+    ImageDraw.Draw(img5).polygon([(80, 25), (135, 130), (25, 130)], fill=(190, 70, 40))
+    samples.append(("small_160", img5))
+    # 6. Wide image (640x360)
+    img6 = Image.new("RGB", (640, 360), (225, 230, 235))
+    ImageDraw.Draw(img6).rectangle((180, 70, 460, 290), fill=(100, 65, 35))
+    samples.append(("wide_640x360", img6))
+    # 7. Tall image (360x640)
+    img7 = Image.new("RGB", (360, 640), (230, 225, 220))
+    ImageDraw.Draw(img7).ellipse((70, 140, 290, 500), fill=(165, 80, 45))
+    samples.append(("tall_360x640", img7))
+    # 8. RGBA input with pre-existing transparency
+    img8 = Image.new("RGBA", (280, 280), (0, 0, 0, 0))
+    ImageDraw.Draw(img8).ellipse((60, 60, 220, 220), fill=(180, 110, 55, 255))
+    samples.append(("rgba_input", img8))
+    # 9. High-saturation textile block
+    img9 = Image.new("RGB", (300, 300), (245, 245, 245))
+    ImageDraw.Draw(img9).rectangle((65, 65, 235, 235), fill=(180, 25, 45))
+    samples.append(("textile_red", img9))
+    # 10. Low-contrast terracotta
+    img10 = Image.new("RGB", (300, 300), (220, 210, 195))
+    ImageDraw.Draw(img10).ellipse((85, 65, 215, 235), fill=(155, 95, 65))
+    samples.append(("terracotta", img10))
+
+    assert len(samples) == 10
+    start = time.perf_counter()
+    for name, img in samples:
+        out, bg_removed = enhance_product_image_pil(img, canvas_size=1080)
+        assert bg_removed is True, f"{name}: bg_removed was False"
+        assert out.mode == "RGBA", f"{name}: expected RGBA, got {out.mode}"
+        assert out.size == (1080, 1080), f"{name}: unexpected size {out.size}"
+        alpha = np.array(out.getchannel("A"))
+        assert int(alpha.min()) == 0, f"{name}: no transparent pixels"
+        assert int(alpha.max()) == 255, f"{name}: no opaque foreground pixels"
+    elapsed = time.perf_counter() - start
+    assert elapsed < 45.0, f"10-image batch took too long: {elapsed:.2f}s"
+
+    # Concurrent file uploads via /api/v1/image/enhance-file
+    def _upload(idx: int):
+        buf = io.BytesIO()
+        samples[idx][1].convert("RGB").save(buf, format="PNG")
+        buf.seek(0)
+        r = client.post("/api/v1/image/enhance-file", files={"file": (f"sample_{idx}.png", buf.read(), "image/png")})
+        assert r.status_code == 200
+        assert r.headers["content-type"].startswith("image/png")
+        out_img = Image.open(io.BytesIO(r.content))
+        assert out_img.mode == "RGBA"
+        a = np.array(out_img.getchannel("A"))
+        assert int(a.min()) == 0 and int(a.max()) == 255
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(_upload, range(4)))

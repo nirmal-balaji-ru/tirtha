@@ -5948,8 +5948,11 @@
                 if (overview) {
                     overview.innerHTML = `<div style="padding: 1rem; font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);">⏳ Loading skill pathways & empowerment schemes...</div>`;
                 }
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
                 try {
-                    const res = await fetch("/api/v1/hearassist/empowerment");
+                    const res = await fetch("/api/v1/hearassist/empowerment", { signal: controller.signal });
+                    clearTimeout(timeoutId);
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     hearAssistData = await res.json();
                     if (!hearAssistData || !Array.isArray(hearAssistData.craft_pathways) || hearAssistData.craft_pathways.length === 0) {
@@ -5959,9 +5962,11 @@
                         return;
                     }
                 } catch (err) {
+                    clearTimeout(timeoutId);
                     console.error(err);
+                    const errText = err.name === "AbortError" ? "Request timed out after 10s" : err.message;
                     if (overview) {
-                        overview.innerHTML = `<div style="color: #C0392B; font-size: 0.85rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;"><span>Unable to load HearAssist data (${escapeHtml(err.message)}).</span><button class="btn-brutal-subtle" onclick="loadHearAssistHub(true)">Retry</button></div>`;
+                        overview.innerHTML = `<div style="color: #C0392B; font-size: 0.85rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;"><span>Unable to load HearAssist data (${escapeHtml(errText)}).</span><button class="btn-brutal-subtle" onclick="loadHearAssistHub(true)">Retry</button></div>`;
                     }
                     return;
                 }

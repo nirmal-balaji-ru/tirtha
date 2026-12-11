@@ -572,7 +572,7 @@ class SpeechTranslationService:
 
             short_lang = language_code.split("-")[0].lower() if "-" in language_code else language_code.lower()
             # Clean text to 350 chars max for speech query chunking
-            clean_speech_text = text.strip()[:350]
+            clean_speech_text = " ".join(text.split())[:190]
             encoded_query = urllib.parse.quote(clean_speech_text)
             indic_tts_url = f"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl={short_lang}&q={encoded_query}"
             

@@ -2,6 +2,7 @@ import os
 import io
 import base64
 import logging
+import threading
 import urllib.request
 from pathlib import Path
 from typing import Tuple, Optional, Dict, Any, List
@@ -26,6 +27,7 @@ logger = logging.getLogger("image_enhancer")
 HAS_REMBG = False
 _rembg_remove = None
 _rembg_session = None
+_rembg_session_lock = threading.Lock()
 
 try:
     import rembg
@@ -38,8 +40,8 @@ except Exception as e:
 
 def get_rembg_session():
     """
-    Lazily initializes and caches a lightweight, fast U2-Net Portable session (4MB).
-    Avoids loading default 1GB+ models.
+    Thread-safely initializes and caches a lightweight U2-Net Portable session (4MB).
+    Avoids loading default 1GB+ models or racing under concurrent uploads.
     """
     global _rembg_session
     if _rembg_session is not None:
@@ -48,14 +50,17 @@ def get_rembg_session():
     if not HAS_REMBG:
         return None
 
-    # Priority: u2netp (fast 4MB portable) -> isnet-general-use -> u2net
-    for model_name in ["u2netp", "isnet-general-use", "u2net"]:
-        try:
-            _rembg_session = rembg.new_session(model_name)
-            logger.info(f"rembg deep learning session initialized with: {model_name}")
+    with _rembg_session_lock:
+        if _rembg_session is not None:
             return _rembg_session
-        except Exception as se:
-            logger.warning(f"rembg new_session({model_name}) note: {se}")
+        # Priority: u2netp (fast 4MB portable) -> isnet-general-use -> u2net
+        for model_name in ["u2netp", "isnet-general-use", "u2net"]:
+            try:
+                _rembg_session = rembg.new_session(model_name)
+                logger.info(f"rembg deep learning session initialized with: {model_name}")
+                return _rembg_session
+            except Exception as se:
+                logger.warning(f"rembg new_session({model_name}) note: {se}")
 
     return None
 

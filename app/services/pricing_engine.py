@@ -145,8 +145,8 @@ class PricingEngine:
             overhead_cost=round(request.overhead_cost, 2),
             total_cost=round(total_cost, 2),
             profit_margin_at_recommended=round(profit_margin_rec, 2),
-            profit_margin_percentage=round(profit_margin_pct, 1),
-            markup_percentage=round(markup_pct, 1)
+            profit_margin_percentage=round(profit_margin_pct, 2),
+            markup_percentage=round(markup_pct, 2)
         )
 
         # 6. Formulate Market Comparison
@@ -169,6 +169,27 @@ class PricingEngine:
             market_comparison=market_comparison,
             explanations=explanations
         )
+
+    @staticmethod
+    def compute_pricing_metrics(
+        material_cost: float,
+        labor_cost: float,
+        other_costs: float,
+        selling_price: float
+    ) -> Dict[str, float]:
+        """Centralized deterministic Fair-Price calculation helper."""
+        total_cost = round(max(0.0, material_cost) + max(0.0, labor_cost) + max(0.0, other_costs), 2)
+        profit = round(selling_price - total_cost, 2)
+        profit_margin_pct = round((profit / selling_price) * 100, 2) if selling_price > 0 else 0.0
+        markup_pct = round((profit / total_cost) * 100, 2) if total_cost > 0 else 0.0
+        floor_cost_plus_10 = round(total_cost * 1.10, 2)
+        return {
+            "total_cost": total_cost,
+            "profit": profit,
+            "profit_margin_percentage": profit_margin_pct,
+            "markup_percentage": markup_pct,
+            "floor_price": floor_cost_plus_10,
+        }
 
     def _generate_explanations(
         self,

@@ -670,6 +670,46 @@ def get_hearassist_empowerment_data():
 
 
 # ============================================================================
+# 13B. CRYPTOGRAPHIC CRAFT PASSPORT (CANONICAL SHA-256 INTEGRITY)
+# ============================================================================
+
+@app.post("/api/v1/passport/hash", summary="Compute canonical SHA-256 Craft Passport hash")
+def generate_passport_hash(payload: Dict[str, Any]):
+    """Computes a canonical SHA-256 digest over product & provenance fields without fabricating on-chain txs."""
+    import hashlib
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    digest = "0x" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    return {
+        "canonical_payload": canonical,
+        "sha256_hash": digest,
+        "local_status": "GENERATED",
+        "on_chain_status": "UNAVAILABLE",
+        "on_chain_note": "No live blockchain RPC or smart contract is configured in this local environment."
+    }
+
+
+@app.post("/api/v1/passport/verify", summary="Verify canonical Craft Passport SHA-256 integrity")
+def verify_passport_hash(payload: Dict[str, Any]):
+    """Recomputes canonical SHA-256 hash over submitted record and compares with expected_hash."""
+    import hashlib
+    expected_hash = str(payload.get("expected_hash", "")).strip().lower()
+    record = payload.get("record")
+    if not expected_hash or not isinstance(record, dict):
+        raise HTTPException(status_code=400, detail="Both 'expected_hash' and 'record' dict are required.")
+    canonical = json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    computed = ("0x" + hashlib.sha256(canonical.encode("utf-8")).hexdigest()).lower()
+    verified = (computed == expected_hash)
+    return {
+        "verified": verified,
+        "computed_hash": computed,
+        "expected_hash": expected_hash,
+        "local_status": "VERIFIED" if verified else "TAMPER_DETECTED",
+        "on_chain_status": "UNAVAILABLE",
+        "on_chain_note": "Local SHA-256 integrity verified; no live blockchain transaction was queried."
+    }
+
+
+# ============================================================================
 # 14. SUPABASE AUTHENTICATION (EMAIL/PASSWORD, MAGIC LINK, GOOGLE OAUTH)
 # ============================================================================
 

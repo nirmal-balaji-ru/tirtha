@@ -165,8 +165,8 @@ def test_pricing_margin_vs_markup_formulas():
     profit = cb["profit_margin_at_recommended"]
 
     assert round(rec - total_cost, 2) == round(profit, 2)
-    assert cb["profit_margin_percentage"] == round((profit / rec) * 100, 1)
-    assert cb["markup_percentage"] == round((profit / total_cost) * 100, 1)
+    assert cb["profit_margin_percentage"] == round((profit / rec) * 100, 2)
+    assert cb["markup_percentage"] == round((profit / total_cost) * 100, 2)
     assert cb["markup_percentage"] != cb["profit_margin_percentage"]
 
 
@@ -202,7 +202,55 @@ def test_pricing_edge_cases_zero_decimal_large_and_explanation():
         profit = cb["profit_margin_at_recommended"]
         assert round(rec - total_cost, 2) == round(profit, 2)
         if rec > 0:
-            assert cb["profit_margin_percentage"] == round((profit / rec) * 100, 1)
+            assert cb["profit_margin_percentage"] == round((profit / rec) * 100, 2)
         if total_cost > 0:
-            assert cb["markup_percentage"] == round((profit / total_cost) * 100, 1)
+            assert cb["markup_percentage"] == round((profit / total_cost) * 100, 2)
         assert f"{round(rec)}" in d["explanations"]["en"] or f"₹{round(rec):,}" in d["explanations"]["en"]
+
+
+def test_centralized_pricing_example_and_passport_verification():
+    """Verify exact Fair-Price formula example (11.76% margin vs 13.33% markup) and Craft Passport tamper detection."""
+    from app.services.pricing_engine import PricingEngine
+
+    metrics = PricingEngine.compute_pricing_metrics(
+        material_cost=250.0,
+        labor_cost=500.0,
+        other_costs=0.0,
+        selling_price=850.0,
+    )
+    assert metrics["total_cost"] == 750.0
+    assert metrics["profit"] == 100.0
+    assert metrics["profit_margin_percentage"] == 11.76
+    assert metrics["markup_percentage"] == 13.33
+    assert metrics["floor_price"] == 825.0
+
+    # Craft Passport canonical hash + tamper detection
+    record = {"title": "Bamboo Basket", "category": "Basket", "material": "Bamboo", "price": "₹850"}
+    gen = client.post("/api/v1/passport/hash", json=record)
+    assert gen.status_code == 200
+    gen_data = gen.json()
+    assert gen_data["sha256_hash"].startswith("0x") and len(gen_data["sha256_hash"]) == 66
+    assert gen_data["on_chain_status"] == "UNAVAILABLE"
+
+    ver_ok = client.post("/api/v1/passport/verify", json={"expected_hash": gen_data["sha256_hash"], "record": record})
+    assert ver_ok.status_code == 200
+    assert ver_ok.json()["verified"] is True
+    assert ver_ok.json()["local_status"] == "VERIFIED"
+
+    tampered = dict(record, price="₹950")
+    ver_bad = client.post("/api/v1/passport/verify", json={"expected_hash": gen_data["sha256_hash"], "record": tampered})
+    assert ver_bad.status_code == 200
+    assert ver_bad.json()["verified"] is False
+    assert ver_bad.json()["local_status"] == "TAMPER_DETECTED"
+
+    # Nested objects & arrays + key-order independence
+    nested_a = {"product": {"title": "Pot", "tags": ["clay", "eco"]}, "provenance": {"state": "AP", "gps": [16.5, 80.6]}}
+    nested_b = {"provenance": {"gps": [16.5, 80.6], "state": "AP"}, "product": {"tags": ["clay", "eco"], "title": "Pot"}}
+    h_a = client.post("/api/v1/passport/hash", json=nested_a).json()["sha256_hash"]
+    h_b = client.post("/api/v1/passport/hash", json=nested_b).json()["sha256_hash"]
+    assert h_a == h_b
+
+    # Missing/extra field changes hash & invalid verify payload returns 400
+    nested_extra = {"provenance": {"gps": [16.5, 80.6], "state": "AP"}, "product": {"tags": ["clay", "eco"], "title": "Pot"}, "extra": True}
+    assert client.post("/api/v1/passport/verify", json={"expected_hash": h_a, "record": nested_extra}).json()["verified"] is False
+    assert client.post("/api/v1/passport/verify", json={"expected_hash": ""}).status_code == 400
