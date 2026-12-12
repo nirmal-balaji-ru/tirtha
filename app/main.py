@@ -345,7 +345,9 @@ def enhance_image_endpoint(request: ImageEnhanceRequest):
             brightness=request.brightness,
             contrast=request.contrast,
             sharpness=request.sharpness,
-            canvas_size=request.target_canvas_size
+            canvas_size=request.target_canvas_size,
+            keep_mask_base64=request.keep_mask_base64,
+            erase_mask_base64=request.erase_mask_base64
         )
 
         return ImageEnhanceResponse(
@@ -354,6 +356,7 @@ def enhance_image_endpoint(request: ImageEnhanceRequest):
             original_dimensions=orig_dims,
             canvas_dimensions=canvas_dims,
             background_removed=bg_removed,
+            segmentation_model=vision_meta.get("segmentation_model"),
             detected_category=vision_meta.get("detected_category"),
             detected_material=vision_meta.get("detected_material"),
             detected_color=vision_meta.get("detected_color"),
@@ -373,6 +376,12 @@ def enhance_image_endpoint(request: ImageEnhanceRequest):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(ve)
+        )
+    except RuntimeError as re_err:
+        logger.error(f"BiRefNet segmentation error: {re_err}")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=str(re_err)
         )
     except Exception as e:
         logger.exception("Image enhancement failed.")

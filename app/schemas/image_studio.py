@@ -3,11 +3,13 @@ from typing import Optional
 
 class ImageEnhanceRequest(BaseModel):
     image_base64: str = Field(..., description="Base64 encoded input product photograph")
-    padding: int = Field(80, description="Pixel padding around product bounding box")
-    brightness: float = Field(1.1, description="Brightness enhancement factor")
-    contrast: float = Field(1.1, description="Contrast enhancement factor")
-    sharpness: float = Field(1.1, description="Sharpness enhancement factor")
+    padding: int = Field(40, description="Pixel padding around product bounding box")
+    brightness: float = Field(1.0, description="Reserved (exact product RGB colors preserved by default)")
+    contrast: float = Field(1.0, description="Reserved (exact product RGB colors preserved by default)")
+    sharpness: float = Field(1.0, description="Reserved (exact product RGB colors preserved by default)")
     target_canvas_size: int = Field(1080, description="Standard square canvas width/height")
+    keep_mask_base64: Optional[str] = Field(None, description="Optional user foreground-keep mask overlay (white = force keep)")
+    erase_mask_base64: Optional[str] = Field(None, description="Optional user background-erase mask overlay (white = force remove)")
 
 class ImageEnhanceResponse(BaseModel):
     success: bool = Field(True, description="Whether enhancement succeeded")
@@ -15,13 +17,13 @@ class ImageEnhanceResponse(BaseModel):
     original_dimensions: list[int] = Field(..., description="Original [width, height]")
     canvas_dimensions: list[int] = Field([1080, 1080], description="Standardized canvas dimensions")
     background_removed: bool = Field(True, description="Whether AI background removal was applied")
+    segmentation_model: Optional[str] = Field(None, description="Active ONNX BiRefNet/rembg model used")
     enhancements_applied: list[str] = Field(
         default_factory=lambda: [
-            "AI Background Removal (Transparent Alpha)",
-            "Auto-Framing & Centering",
-            "Transparent 1080x1080 PNG Studio Canvas",
-            "Lighting & Contrast Balancing",
-            "Edge Sharpness Tuning",
+            "BiRefNet ONNX AI Segmentation (Transparent Alpha)",
+            "Original-Resolution Mask & Edge Refinement",
+            "Exact Product RGB Color Preservation",
+            "Aspect-Ratio Preserving 1080x1080 Centered PNG",
             "Computer Vision Entity & SEO Extraction"
         ]
     )

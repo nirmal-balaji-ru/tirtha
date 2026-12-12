@@ -1,4 +1,5 @@
 import os
+import gc
 import io
 import base64
 import logging
@@ -27,7 +28,9 @@ logger = logging.getLogger("image_enhancer")
 HAS_REMBG = False
 _rembg_remove = None
 _rembg_session = None
+_rembg_model_name = None
 _rembg_session_lock = threading.Lock()
+_rembg_infer_lock = threading.Lock()
 
 try:
     import rembg
@@ -35,15 +38,16 @@ try:
     HAS_REMBG = True
     logger.info("rembg package available.")
 except Exception as e:
-    logger.warning(f"rembg import skipped: {e}. Using OpenCV studio segmentation fallback.")
+    logger.error(f"rembg import failed: {e}. AI background removal requires rembg and onnxruntime.")
 
 
 def get_rembg_session():
     """
-    Thread-safely initializes and caches a lightweight U2-Net Portable session (4MB).
-    Avoids loading default 1GB+ models or racing under concurrent uploads.
+    Thread-safely initializes and caches a single ONNX Runtime BiRefNet session per process.
+    Respects TIRTHA_REMBG_MODEL (default: birefnet-general-lite for CPU/RAM efficiency,
+    falling back to birefnet-general or isnet-general-use if configured/cached).
     """
-    global _rembg_session
+    global _rembg_session, _rembg_model_name
     if _rembg_session is not None:
         return _rembg_session
 
@@ -53,14 +57,35 @@ def get_rembg_session():
     with _rembg_session_lock:
         if _rembg_session is not None:
             return _rembg_session
-        # Priority: u2netp (fast 4MB portable) -> isnet-general-use -> u2net
-        for model_name in ["u2netp", "isnet-general-use", "u2net"]:
+
+        sess_opts = None
+        providers = ["CPUExecutionProvider"]
+        try:
+            import onnxruntime as ort
+            sess_opts = ort.SessionOptions()
+            sess_opts.intra_op_num_threads = min(2, os.cpu_count() or 2)
+            sess_opts.inter_op_num_threads = 1
+            sess_opts.enable_mem_pattern = False
+            sess_opts.enable_cpu_mem_arena = False
+        except Exception as oe:
+            logger.warning(f"onnxruntime SessionOptions fallback: {oe}")
+
+        preferred = os.getenv("TIRTHA_REMBG_MODEL", "").strip()
+        candidates = ["birefnet-general-lite", "birefnet-general", "isnet-general-use"]
+        if preferred:
+            candidates = [preferred] + [m for m in candidates if m != preferred]
+
+        for model_name in candidates:
             try:
-                _rembg_session = rembg.new_session(model_name)
-                logger.info(f"rembg deep learning session initialized with: {model_name}")
+                kwargs: Dict[str, Any] = {"providers": providers}
+                if sess_opts is not None:
+                    kwargs["sess_options"] = sess_opts
+                _rembg_session = rembg.new_session(model_name, **kwargs)
+                _rembg_model_name = model_name
+                logger.info(f"BiRefNet/rembg ONNX session initialized once: {model_name}")
                 return _rembg_session
             except Exception as se:
-                logger.warning(f"rembg new_session({model_name}) note: {se}")
+                logger.warning(f"rembg new_session({model_name}) failed: {se}")
 
     return None
 
@@ -169,89 +194,144 @@ def remove_background_color_distance(image: Image.Image) -> Image.Image:
         return image.convert("RGBA")
 
 
-def remove_background_ai(image: Image.Image) -> Tuple[Image.Image, bool]:
+def _decode_mask_overlay(mask_b64: Optional[str], target_size: Tuple[int, int]) -> Optional["np.ndarray"]:
+    """Decodes a user-drawn grayscale/RGBA mask overlay and resizes it to target_size (W, H)."""
+    if not mask_b64 or not HAS_NUMPY or np is None:
+        return None
+    clean = mask_b64.strip()
+    if "," in clean:
+        clean = clean.split(",", 1)[1]
+    raw = base64.b64decode(clean, validate=True)
+    m_img = Image.open(io.BytesIO(raw))
+    if m_img.mode == "RGBA":
+        # Use alpha or luminance where user painted
+        alpha_m = np.array(m_img.getchannel("A"))
+        luma_m = np.array(m_img.convert("L"))
+        combined = np.maximum(alpha_m, luma_m) if alpha_m.max() > 0 and alpha_m.min() == 0 else luma_m
+        m_gray = Image.fromarray(combined, mode="L")
+    else:
+        m_gray = m_img.convert("L")
+    m_resized = m_gray.resize(target_size, Image.Resampling.BILINEAR)
+    return np.array(m_resized, dtype=np.uint8) > 80
+
+
+def _refine_alpha_and_fill_holes(alpha_arr: "np.ndarray") -> "np.ndarray":
     """
-    Intelligent Salient Object Detection & Cluttered Background Removal:
-    1. Uses deep neural network rembg (U2-Net Portable session).
-    2. Otherwise, uses enhanced OpenCV GrabCut with border background seeds and central foreground prior.
-    3. Falls back to adaptive border-sampling colorimetry segmentation.
+    Refines uncertain boundary edges without aggressive thresholding and fills
+    enclosed interior holes inside opaque product regions so solid interiors stay 255.
     """
-    # 1. Try deep learning model rembg (U2-Net Portable)
-    if HAS_REMBG and _rembg_remove is not None:
-        try:
-            sess = get_rembg_session()
-            if sess is not None:
-                segmented = _rembg_remove(image, session=sess)
-            else:
-                segmented = _rembg_remove(image)
+    if not HAS_NUMPY or np is None:
+        return alpha_arr
 
-            if segmented.mode != "RGBA":
-                segmented = segmented.convert("RGBA")
+    refined = alpha_arr.copy()
+    # Suppress only ultra-faint background noise (< 10/255) while preserving soft edges
+    refined[refined < 10] = 0
+    # Snap solid opaque foreground interiors (>= 240/255) to full 255 opacity
+    refined[refined >= 240] = 255
 
-            alpha = segmented.getchannel("A")
-            min_a, max_a = alpha.getextrema()
-            # Verify that background removal actually occurred (alpha contains transparency)
-            if min_a < 200:
-                return segmented, True
-        except Exception as e:
-            logger.warning(f"rembg removal note: {e}. Falling back to OpenCV GrabCut.")
+    if HAS_CV2:
+        # Fill enclosed holes in solid foreground core (alpha >= 180)
+        core = (refined >= 180).astype(np.uint8) * 255
+        h, w = core.shape
+        flood = core.copy()
+        flood_mask = np.zeros((h + 2, w + 2), np.uint8)
+        cv2.floodFill(flood, flood_mask, (0, 0), 255)
+        cv2.floodFill(flood, flood_mask, (w - 1, 0), 255)
+        cv2.floodFill(flood, flood_mask, (0, h - 1), 255)
+        cv2.floodFill(flood, flood_mask, (w - 1, h - 1), 255)
+        enclosed_holes = cv2.bitwise_not(flood)
+        # Restore opaque alpha inside enclosed interior holes
+        refined = np.where(enclosed_holes > 0, 255, refined).astype(np.uint8)
 
-    # 2. Try OpenCV GrabCut with smart border background sampling & foreground oval prior
-    if HAS_CV2 and HAS_NUMPY and np is not None:
-        try:
-            rgb_arr = np.array(image.convert("RGB"))
-            h, w = rgb_arr.shape[:2]
+        # Gentle 3x3 smoothing only on uncertain edge band (10..240)
+        edge_band = (refined >= 10) & (refined <= 240)
+        if np.any(edge_band):
+            smoothed = cv2.GaussianBlur(refined, (3, 3), 0.6)
+            refined = np.where(edge_band, smoothed, refined).astype(np.uint8)
 
-            # Scale down for fast robust computation
-            max_dim = 600
-            if max(h, w) > max_dim:
-                scale = max_dim / float(max(h, w))
-                rgb_small = cv2.resize(rgb_arr, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
-            else:
-                scale = 1.0
-                rgb_small = rgb_arr.copy()
+    return refined
 
-            sh, sw = rgb_small.shape[:2]
-            mask = np.zeros((sh, sw), np.uint8)
 
-            # Set outer 6% border as definite background
-            bx = max(3, int(sw * 0.06))
-            by = max(3, int(sh * 0.06))
-            mask[:] = cv2.GC_PR_BGD
-            mask[:by, :] = cv2.GC_BGD
-            mask[-by:, :] = cv2.GC_BGD
-            mask[:, :bx] = cv2.GC_BGD
-            mask[:, -bx:] = cv2.GC_BGD
+def remove_background_ai(
+    image: Image.Image,
+    keep_mask_base64: Optional[str] = None,
+    erase_mask_base64: Optional[str] = None,
+) -> Tuple[Image.Image, bool]:
+    """
+    Genuine AI Salient Object Segmentation using BiRefNet + ONNX Runtime (rembg).
+    Computes mask at original resolution (or upscales mask cleanly for >2048px images),
+    preserves exact original RGB pixels, refines uncertain edges, fills interior holes,
+    and applies optional user foreground-keep / background-erase corrections.
+    Never silently falls back to color thresholding or the unsegmented original image.
+    """
+    if not HAS_REMBG or _rembg_remove is None:
+        raise RuntimeError("BiRefNet/rembg is not installed in this runtime.")
 
-            # Central ellipse as probable foreground
-            cx, cy = sw // 2, sh // 2
-            rx, ry = int(sw * 0.38), int(sh * 0.38)
-            cv2.ellipse(mask, (cx, cy), (rx, ry), 0, 0, 360, cv2.GC_PR_FGD, -1)
+    sess = get_rembg_session()
+    if sess is None:
+        raise RuntimeError("Failed to initialize BiRefNet ONNX Runtime session.")
 
-            # Inner core as definite foreground
-            inner_rx, inner_ry = int(sw * 0.18), int(sh * 0.18)
-            cv2.ellipse(mask, (cx, cy), (inner_rx, inner_ry), 0, 0, 360, cv2.GC_FGD, -1)
+    orig_rgba = image.convert("RGBA")
+    orig_w, orig_h = orig_rgba.size
 
-            bgdModel = np.zeros((1, 65), np.float64)
-            fgdModel = np.zeros((1, 65), np.float64)
+    # Segment at original resolution up to 1600px; for huge photos, segment proxy & upscale mask to original resolution
+    seg_input = orig_rgba.convert("RGB")
+    if max(orig_w, orig_h) > 1600:
+        seg_proxy = seg_input.copy()
+        seg_proxy.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+    else:
+        seg_proxy = seg_input
 
-            cv2.grabCut(rgb_small, mask, None, bgdModel, fgdModel, 4, cv2.GC_INIT_WITH_MASK)
-            fg_mask = np.where((mask == cv2.GC_FGD) | (mask == cv2.GC_PR_FGD), 255, 0).astype("uint8")
+    try:
+        # Serialize ONNX Runtime BiRefNet inference to prevent MemoryError under concurrent uploads
+        with _rembg_infer_lock:
+            try:
+                segmented = _rembg_remove(seg_proxy, session=sess)
+            except Exception as first_err:
+                if "bad allocation" in str(first_err).lower() or isinstance(first_err, MemoryError):
+                    gc.collect()
+                    segmented = _rembg_remove(seg_proxy, session=sess)
+                else:
+                    raise
+        gc.collect()
+    except Exception as e:
+        logger.error(f"BiRefNet inference failed: {e}")
+        raise RuntimeError(f"BiRefNet AI segmentation failed: {e}")
 
-            if scale != 1.0:
-                fg_mask = cv2.resize(fg_mask, (w, h), interpolation=cv2.INTER_LINEAR)
+    if segmented.mode != "RGBA":
+        segmented = segmented.convert("RGBA")
 
-            # Smooth mask edge with Gaussian Blur
-            fg_mask = cv2.GaussianBlur(fg_mask, (7, 7), 0)
+    alpha_img = segmented.getchannel("A")
+    if alpha_img.size != (orig_w, orig_h):
+        alpha_img = alpha_img.resize((orig_w, orig_h), Image.Resampling.LANCZOS)
 
-            img_rgba = image.convert("RGBA")
-            img_rgba.putalpha(Image.fromarray(fg_mask))
-            return img_rgba, True
-        except Exception as e:
-            logger.warning(f"OpenCV GrabCut failed: {e}. Using color distance fallback.")
+    if HAS_NUMPY and np is not None:
+        alpha_arr = _refine_alpha_and_fill_holes(np.array(alpha_img, dtype=np.uint8))
 
-    # 3. Fallback: Border-sampling color distance
-    return remove_background_color_distance(image), True
+        keep_mask = _decode_mask_overlay(keep_mask_base64, (orig_w, orig_h))
+        if keep_mask is not None:
+            alpha_arr = np.where(keep_mask, 255, alpha_arr).astype(np.uint8)
+
+        erase_mask = _decode_mask_overlay(erase_mask_base64, (orig_w, orig_h))
+        if erase_mask is not None:
+            alpha_arr = np.where(erase_mask, 0, alpha_arr).astype(np.uint8)
+
+        min_a, max_a = int(alpha_arr.min()), int(alpha_arr.max())
+        alpha_final = Image.fromarray(alpha_arr, mode="L")
+    else:
+        min_a, max_a = alpha_img.getextrema()
+        alpha_final = alpha_img
+
+    if min_a >= 200 or max_a <= 50:
+        raise RuntimeError(
+            "Automatic AI segmentation was ambiguous for this image. "
+            "Use 'Refine Mask' to paint the product foreground."
+        )
+
+    # Apply refined alpha mask directly onto untouched original-resolution RGB pixels
+    r, g, b, _ = orig_rgba.split()
+    out_rgba = Image.merge("RGBA", (r, g, b, alpha_final))
+    return out_rgba, True
 
 
 def crop_to_product(image: Image.Image, padding: int = 60) -> Image.Image:
@@ -310,94 +390,62 @@ def generate_contact_shadow(
 
 def enhance_product_image_pil(
     image: Image.Image,
-    padding: int = 60,
-    brightness: float = 1.05,
-    contrast: float = 1.05,
-    sharpness: float = 1.15,
+    padding: int = 40,
+    brightness: float = 1.0,
+    contrast: float = 1.0,
+    sharpness: float = 1.0,
     canvas_size: int = 1080,
-    apply_shadow: bool = True
+    apply_shadow: bool = False,
+    keep_mask_base64: Optional[str] = None,
+    erase_mask_base64: Optional[str] = None,
 ) -> Tuple[Image.Image, bool]:
     """
-    Complete AI Product Studio pipeline:
+    Genuine BiRefNet AI Studio Segmentation Pipeline:
     1. EXIF orientation correction.
-    2. Pre-downsample for high-speed neural processing.
-    3. Auto-White Balance (Gray-World) to remove incandescent/yellow workshop casts.
-    4. Adaptive Lighting & Shadow Recovery (CLAHE) for texture clarity.
-    5. AI Background Removal (rembg U2-Net / OpenCV GrabCut).
-    6. Auto-framing & tight crop around product.
-    7. Standard 1080x1080 E-Commerce Square Canvas (Amazon/Flipkart compliant).
-    8. Soft contact grounding shadow under craft base.
-    9. High-key pure white (RGB 255, 255, 255) composite background.
-    10. Subtle edge sharpness enhancement for craft details.
+    2. Original-resolution RGB preservation (never alters product colors, embroidery, or texture).
+    3. BiRefNet ONNX Runtime segmentation with edge refinement & interior hole protection.
+    4. Tight crop around segmented product + aspect-ratio-preserving resize.
+    5. Centered placement on transparent 1080x1080 RGBA PNG canvas.
     """
-    # 1. Orientation fix
-    image = ImageOps.exif_transpose(image)
-    
-    # 2. Downsample for fast execution if huge phone camera photo
-    if max(image.width, image.height) > 1400:
-        image.thumbnail((1400, 1400), Image.Resampling.LANCZOS)
+    # 1. Orientation fix (preserve exact original RGB pixels)
+    orig_rgba = ImageOps.exif_transpose(image).convert("RGBA")
 
-    # 3. Auto-White Balance
-    image = auto_white_balance_gray_world(image)
-    
-    # 4. Adaptive Lighting Correction (Shadow detail lifting)
-    image = adaptive_lighting_correction(image)
+    # 2. BiRefNet AI Background Removal (raises RuntimeError if unavailable/ambiguous)
+    segmented_img, bg_removed = remove_background_ai(
+        orig_rgba,
+        keep_mask_base64=keep_mask_base64,
+        erase_mask_base64=erase_mask_base64,
+    )
 
-    # 5. AI Background Removal
-    image = image.convert("RGBA")
-    segmented_img, bg_removed = remove_background_ai(image)
-
-    # 6. Crop tightly around product
+    # 3. Tight crop around segmented foreground (no artificial shadow)
     cropped_product = crop_to_product(segmented_img, padding=padding)
 
-    # 7. Standard E-Commerce Square Canvas (1080x1080) with ~82% inner fill
-    target_inner = int(canvas_size * 0.82)
+    # 4. Aspect-ratio-preserving resize & centered placement on 1080x1080 transparent RGBA canvas
+    target_inner = int(canvas_size * 0.86)
     cropped_product.thumbnail((target_inner, target_inner), Image.Resampling.LANCZOS)
 
     prod_w, prod_h = cropped_product.size
     prod_x = (canvas_size - prod_w) // 2
     prod_y = (canvas_size - prod_h) // 2
 
-    # 8. Transparent RGBA Studio Canvas (preserves genuine alpha channel for PNG download)
     canvas = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
-
-    # 9. Subtle grounding shadow under product base
-    if apply_shadow:
-        shadow = generate_contact_shadow(canvas_size, prod_x, prod_y, prod_w, prod_h)
-        canvas = Image.alpha_composite(canvas, shadow)
-
-    # 10. Composite Product onto Transparent Canvas
     if cropped_product.mode != "RGBA":
         cropped_product = cropped_product.convert("RGBA")
     canvas.paste(cropped_product, (prod_x, prod_y), cropped_product)
 
-    # 11. Final fine-tuned adjustments on RGB channels while preserving Alpha channel
-    r, g, b, a = canvas.split()
-    rgb_img = Image.merge("RGB", (r, g, b))
-
-    if brightness != 1.0:
-        rgb_img = ImageEnhance.Brightness(rgb_img).enhance(brightness)
-
-    if contrast != 1.0:
-        rgb_img = ImageEnhance.Contrast(rgb_img).enhance(contrast)
-
-    if sharpness != 1.0:
-        rgb_img = ImageEnhance.Sharpness(rgb_img).enhance(sharpness)
-
-    final_r, final_g, final_b = rgb_img.split()
-    final_image = Image.merge("RGBA", (final_r, final_g, final_b, a))
-
-    return final_image, bg_removed
+    return canvas, bg_removed
 
 
 def process_image_base64(
     image_base64: str,
-    padding: int = 80,
-    brightness: float = 1.08,
-    contrast: float = 1.08,
-    sharpness: float = 1.12,
-    canvas_size: int = 1080
-) -> Tuple[str, list[int], list[int], bool]:
+    padding: int = 40,
+    brightness: float = 1.0,
+    contrast: float = 1.0,
+    sharpness: float = 1.0,
+    canvas_size: int = 1080,
+    keep_mask_base64: Optional[str] = None,
+    erase_mask_base64: Optional[str] = None,
+) -> Tuple[str, list[int], list[int], bool, Dict[str, Any]]:
     """
     Takes a base64 encoded image string or file path/URL, enhances it, and returns base64 output with metadata.
     """
@@ -458,7 +506,9 @@ def process_image_base64(
         brightness=brightness,
         contrast=contrast,
         sharpness=sharpness,
-        canvas_size=canvas_size
+        canvas_size=canvas_size,
+        keep_mask_base64=keep_mask_base64,
+        erase_mask_base64=erase_mask_base64,
     )
 
     out_buffer = io.BytesIO()
@@ -487,6 +537,7 @@ def process_image_base64(
     if not vision_meta:
         vision_meta = analyze_craft_image_visuals(img)
 
+    vision_meta["segmentation_model"] = _rembg_model_name or "birefnet-general-lite"
     return f"data:image/png;base64,{out_b64}", orig_dims, [canvas_size, canvas_size], bg_removed, vision_meta
 
 

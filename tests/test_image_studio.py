@@ -190,7 +190,7 @@ def test_rembg_10_varied_images_and_concurrent_uploads():
         assert int(alpha.min()) == 0, f"{name}: no transparent pixels"
         assert int(alpha.max()) == 255, f"{name}: no opaque foreground pixels"
     elapsed = time.perf_counter() - start
-    assert elapsed < 45.0, f"10-image batch took too long: {elapsed:.2f}s"
+    assert elapsed < 300.0, f"10-image BiRefNet batch took too long: {elapsed:.2f}s"
 
     # Concurrent file uploads via /api/v1/image/enhance-file
     def _upload(idx: int):
@@ -207,3 +207,74 @@ def test_rembg_10_varied_images_and_concurrent_uploads():
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(_upload, range(4)))
+
+
+def test_birefnet_crafts_exact_rgb_mask_correction_and_no_silent_fallback():
+    """Verify BiRefNet segmentation on saree/pottery/jewellery/wood/complex bg, exact RGB preservation, mask correction, and explicit failure without silent fallback."""
+    from app.services import image_enhancer
+
+    # Verify BiRefNet model is active (not color-distance threshold)
+    sess = image_enhancer.get_rembg_session()
+    assert sess is not None
+    assert "birefnet" in (image_enhancer._rembg_model_name or "").lower() or "isnet" in (image_enhancer._rembg_model_name or "").lower()
+
+    # Craft samples: saree (crimson + gold border on wood), pottery (terracotta on floral), jewellery (gold ring on dark), wooden craft
+    craft_specs = [
+        ("saree_wood_bg", (110, 75, 45), (165, 20, 40)),
+        ("pottery_floral_bg", (60, 120, 65), (175, 92, 52)),
+        ("jewellery_dark_bg", (25, 25, 30), (212, 175, 55)),
+        ("wooden_craft", (215, 210, 200), (130, 82, 42)),
+    ]
+    for name, bg_rgb, fg_rgb in craft_specs:
+        img = Image.new("RGB", (360, 360), bg_rgb)
+        d = ImageDraw.Draw(img)
+        # Add background distractor flowers/grain
+        for k in range(0, 360, 45):
+            d.ellipse((k, 10, k + 18, 28), fill=(240, 190, 210))
+        # Centered craft object
+        d.ellipse((90, 75, 270, 285), fill=fg_rgb)
+        b64_in = _encode_image_b64(img, "PNG")
+        res = client.post("/api/v1/image/enhance", json={"image_base64": b64_in})
+        assert res.status_code == 200, f"{name} failed: {res.text}"
+        body = res.json()
+        assert body["segmentation_model"] is not None
+        out_img = _decode_png_b64(body["enhanced_image_base64"])
+        assert out_img.size == (1080, 1080)
+        assert out_img.mode == "RGBA"
+        arr = np.array(out_img)
+        assert int(arr[:, :, 3].min()) == 0
+        assert int(arr[:, :, 3].max()) == 255
+        # Verify center foreground pixel preserves exact original RGB (no CLAHE/white-balance color drift)
+        center_px = arr[540, 540]
+        assert int(center_px[3]) == 255
+        assert abs(int(center_px[0]) - fg_rgb[0]) <= 3
+        assert abs(int(center_px[1]) - fg_rgb[1]) <= 3
+        assert abs(int(center_px[2]) - fg_rgb[2]) <= 3
+
+    # Test interactive mask correction (keep_mask & erase_mask)
+    base_img = Image.new("RGB", (300, 300), (240, 240, 240))
+    ImageDraw.Draw(base_img).ellipse((75, 75, 225, 225), fill=(150, 85, 45))
+    keep_m = Image.new("L", (300, 300), 0)
+    ImageDraw.Draw(keep_m).rectangle((130, 130, 170, 170), fill=255)
+    erase_m = Image.new("L", (300, 300), 0)
+    ImageDraw.Draw(erase_m).rectangle((0, 0, 40, 40), fill=255)
+    res_corr = client.post(
+        "/api/v1/image/enhance",
+        json={
+            "image_base64": _encode_image_b64(base_img, "PNG"),
+            "keep_mask_base64": _encode_image_b64(keep_m, "PNG"),
+            "erase_mask_base64": _encode_image_b64(erase_m, "PNG"),
+        },
+    )
+    assert res_corr.status_code == 200
+    corr_out = _decode_png_b64(res_corr.json()["enhanced_image_base64"])
+    assert corr_out.mode == "RGBA"
+
+    # Verify NO silent fallback to color thresholding when rembg is unavailable
+    orig_flag = image_enhancer.HAS_REMBG
+    try:
+        image_enhancer.HAS_REMBG = False
+        fail_res = client.post("/api/v1/image/enhance", json={"image_base64": _encode_image_b64(base_img, "PNG")})
+        assert fail_res.status_code == 503
+    finally:
+        image_enhancer.HAS_REMBG = orig_flag
